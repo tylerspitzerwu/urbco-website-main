@@ -233,6 +233,8 @@ export default function Home() {
                   { src: "/images/company_logos/coinbase.jpg", alt: "Coinbase" },
                   { src: "/images/company_logos/smbc.webp", alt: "SMBC" },
                   { src: "/images/company_logos/kpmg.webp", alt: "KPMG" },
+                  { src: "/images/company_logos/mckinsey.png", alt: "McKinsey" },
+                  { src: "/images/company_logos/tesla.png", alt: "Tesla" },
                 ]}
                 speed={80}
                 direction="left"
@@ -260,6 +262,7 @@ export default function Home() {
                   { src: "/images/company_logos/gm.png", alt: "GM" },
                   { src: "/images/company_logos/amazon.webp", alt: "Amazon" },
                   { src: "/images/company_logos/dicks.jpg", alt: "Dick's" },
+                  { src: "/images/company_logos/intuit.png", alt: "Intuit" },
                 ]}
                 speed={80}
                 direction="right"
