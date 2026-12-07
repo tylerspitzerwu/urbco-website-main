@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "@/components/Lnk";
 import { site } from "@/data/site";
-import { closedRush, majors, nextUp, openRush, rushTerm } from "@/data/rush";
-import { Ph, RiseText } from "@/components/basics";
+import { closedRush, majors, nextUp, openRush, rushTerm, rushWhen } from "@/data/rush";
+import { RiseText } from "@/components/basics";
 import { RushLine, Typewriter } from "@/components/join";
 
 export const metadata: Metadata = { title: "Join", description: "Rush URB Consulting. Any major, any year, no experience needed." };
@@ -18,7 +18,7 @@ export default function JoinPage() {
           <Link href={site.applyUrl} className="btn btn-maize">Apply now →</Link>
           <a href={site.interestFormUrl} target="_blank" rel="noreferrer" className="btn btn-ghost">Interest form</a>
         </div>
-        <span className="eyebrow pt-6">Applications due <Ph value={site.applicationDeadline}>Date</Ph> · scroll to ride the rush line ↓</span>
+        <span className="eyebrow pt-6">Applications due {site.applicationDeadline ?? `${rushWhen}, exact date TBD`} · scroll to ride the rush line ↓</span>
       </section>
 
       <section className="mx-auto max-w-[1100px] px-4 pb-28 sm:px-8">
@@ -42,7 +42,7 @@ export default function JoinPage() {
 
       <Link href={site.applyUrl} className="group block bg-maize px-4 pb-10 pt-16 text-ink sm:px-8">
         <div className="mx-auto flex max-w-[1360px] flex-col gap-4">
-          <span className="font-mono text-[13px] uppercase tracking-[.06em]">Applications close {site.applicationDeadline ?? "soon"} · 11:59pm</span>
+          <span className="font-mono text-[13px] uppercase tracking-[.06em]">{site.applicationDeadline ? `Applications close ${site.applicationDeadline} · 11:59pm` : `Rush is in ${rushWhen} · dates TBD`}</span>
           <span className="text-[11vw] font-black leading-[.82] tracking-[-0.065em] transition-transform duration-500 group-hover:translate-x-4">Apply now →</span>
         </div>
       </Link>

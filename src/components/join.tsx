@@ -3,7 +3,6 @@
 import Link from "@/components/Lnk";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
-import { Ph } from "./basics";
 import type { RushEvent } from "@/data/rush";
 
 /** Top-down bullet train from the old rush page, nose pointing down the line. */
@@ -64,7 +63,11 @@ function EventCard({ e, align, state }: { e: RushEvent; align: "left" | "right";
       {tag && <span className={`w-fit rounded-md px-2 py-1 font-mono text-[10.5px] uppercase tracking-[.06em] ${state === "next" ? "bg-maize text-ink" : "bg-panel-2 text-dim"}`}>{tag}</span>}
       <span className="text-2xl font-extrabold tracking-[-0.03em]">{e.name}</span>
       <span className="font-mono text-xs uppercase tracking-[.05em] text-[#c9cdd4]">
-        <span className="lg:hidden"><Ph value={e.date}>Date</Ph> · </span><Ph value={e.time}>Time</Ph> · <Ph value={e.place}>Location</Ph>
+        {!e.date && !e.time && !e.place ? (
+          "Date, time and place TBD"
+        ) : (
+          <><span className="lg:hidden">{e.date ?? "Date TBD"} · </span>{e.time ?? "Time TBD"} · {e.place ?? "Place TBD"}</>
+        )}
       </span>
       <p className="text-[15px] leading-relaxed text-sub">{e.description}</p>
       {e.link && <Link href={e.link.href} className="w-fit font-semibold text-maize">{e.link.label} →</Link>}
@@ -152,7 +155,7 @@ export function RushLine({ open, closed, nextUp }: { open: RushEvent[]; closed: 
               style={{ width: state === "next" ? 30 : 20, height: state === "next" ? 30 : 20, boxShadow: state === "next" ? "0 0 0 8px rgba(255,203,5,.2)" : undefined }}
             />
           );
-          const date = <span className={`hidden text-2xl font-bold tracking-tight lg:block ${state === "next" ? "text-maize" : "text-faint"}`}><Ph value={r.e.date}>Date</Ph></span>;
+          const date = <span className={`hidden text-2xl font-bold tracking-tight lg:block ${state === "next" ? "text-maize" : "text-faint"}`}>{r.e.date ?? "TBD"}</span>;
           return (
             <li key={i} className={`grid grid-cols-[44px_1fr] items-center gap-4 py-3 lg:grid-cols-[1fr_72px_1fr] lg:gap-0 ${state === "done" ? "opacity-60" : ""}`}>
               <div className="hidden justify-end pr-6 lg:flex">{left ? <EventCard e={r.e} align="left" state={state} /> : date}</div>
