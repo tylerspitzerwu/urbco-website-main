@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# urbumich.com v2
 
-## Getting Started
+Next.js 15 + Tailwind 4, exported as a static site for GitHub Pages (same setup as the current site).
 
-First, run the development server:
+## Run it
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # static site in /out
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deploying
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Pushing to `main` builds the site and publishes it to urbumich.com through GitHub Pages (`.github/workflows/deploy.yml`). The custom domain is in `CNAME`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Editing content (no design work needed)
 
-## Learn More
+Everything you'd change each semester is in `src/data/`:
 
-To learn more about Next.js, take a look at the following resources:
+| File | What's in it |
+| --- | --- |
+| `site.ts` | Headline and the rotating headline words (each tied to a real project), recruiting term, application deadline, Tally link, interest form, emails, Partner-page contact card, top-bar links |
+| `projects.ts` | All client projects. `featured: 1–5` puts a project in the homepage list. `lat`/`lng` place the map pin automatically. `image` adds a deliverable screenshot. |
+| `team.ts` | E-board (photo, role, LinkedIn) and this semester's project teams |
+| `rush.ts` | Rush line events (date/time/place), which event is "Next up", and the majors that type out on /join |
+| `content.ts` | Homepage photos, membership panels, treks, testimonials, Hack the Lease, Partner-page services |
+| `logos.ts` | "Where we've been" logos as grey single-color masks, each with a full-color version shown on hover. Generated from the logo files on the current site. |
+| `urbLogo.ts` | The URB cube logo split into two masks (letter faces + depth) so it can be recolored. Original file: `public/images/urb-logo.png` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Any field set to `null` shows a grey placeholder, so the site never looks broken while content is missing.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Pages
 
-## Deploy on Vercel
+`/` · `/projects/` · `/about/` · `/join/` · `/partner/` (client page) · `/apply/` (Tally form). Old URLs `/f26rush/`, `/w26rush/`, `/clients/` and `/contact/` redirect to their new pages.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Notes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Motion (smooth scroll, pinned panels, stacking cards, rush line fill, word fill) all turns off for visitors with "reduce motion" on.
+- The map is generated at build time from `projects.ts` with an Albers USA projection, so pins always line up. Cities closer than ~28px are grouped, and the biggest group gets a zoomed panel.
+- "Where we've been" uses the real company logos (grey silhouettes that show their real colors on hover; rows slow down on hover). To add one, add an entry to `logos.ts` (a transparent PNG/WebP silhouette data URI, a same-size full-color `color` data URI, and display width and height).
+- The top bar is one floating dock: URB cube (Home) | Projects · Team · Partner | maize Join. Links live in `nav` and `joinLink` in `site.ts`.
+- The browser-tab icon is `src/app/icon.png` (maize cube); `apple-icon.png` is the iPhone home-screen icon.
+- `NEXT_PUBLIC_PREVIEW=1` and `../mkpreview.py` were only used to make Claude preview builds. Ignore them for the real deploy.
+- `NEXT_PUBLIC_IMG_BASE` is empty by default, so images load from this site's own `public/images/`. The preview set it to https://urbumich.com to borrow the live photos.

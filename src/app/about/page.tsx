@@ -1,165 +1,92 @@
-import Image from "next/image";
-import SectionHeading from "@/components/SectionHeading";
-import TeamCard, { type TeamMember } from "@/components/TeamCard";
+import type { Metadata } from "next";
+import Link from "@/components/Lnk";
+import { eboard, teams, teamsTerm, type Person } from "@/data/team";
+import { Ph, Photo, Reveal, RiseText } from "@/components/basics";
 
-const executiveBoard: TeamMember[] = [
-  {
-    name: "Tyler Spitzer-Wu",
-    role: "President",
-    major: "Urban Technology",
-    image: "/images/about_pics/headshots/tyler.jpg",
-    imagePosition: "center 25%",
-    imageScale: 1.15,
-    linkedin: "https://www.linkedin.com/in/tspitzerwu/",
-  },
-  {
-    name: "Joyce Kim",
-    role: "VP Marketing",
-    major: "Information Analysis + HCI",
-    image: "/images/about_pics/headshots/joyce.jpeg",
-    imagePosition: "center 25%",
-    linkedin: "https://www.linkedin.com/in/joyce-kim-341176378/",
-  },
-  {
-    name: "Arjun Suri",
-    role: "VP Recruitment",
-    major: "Industrial and Operations Engineering",
-    image: "/images/about_pics/headshots/arjun.jpeg",
-    imagePosition: "center 25%",
-    linkedin: "https://www.linkedin.com/in/rjunsuri/",
-  },
-  {
-    name: "Rio Tanabe",
-    role: "VP Finance",
-    major: "Urban Technology",
-    image: "/images/about_pics/headshots/rio.jpeg",
-    linkedin: "https://www.linkedin.com/in/rio-tanabe-152696232/",
-  },
-  {
-    name: "Pranav Joshi",
-    role: "VP Professional Development",
-    major: "Computer Science + Sociology",
-    image: "/images/about_pics/headshots/pranav.jpg",
-    linkedin: "https://www.linkedin.com/in/pranavv-joshi/",
-  },
-  {
-    name: "Andy Liang",
-    role: "VP Client Relations",
-    major: "Computer Science + Economics",
-    image: "/images/about_pics/headshots/andy.jpeg",
-    imagePosition: "center 25%",
-    linkedin: "https://www.linkedin.com/in/yanhang-liang/",
-  },
-  {
-    name: "Dana Clocker",
-    role: "VP External Affairs",
-    major: "Information Analysis",
-    image: "/images/about_pics/headshots/dana.jpg",
-    imagePosition: "center 25%",
-    linkedin: "https://www.linkedin.com/in/dana-clocker/",
-  },
-  {
-    name: "Phoebe Knoll",
-    role: "VP Community",
-    major: "Economics + Environmental Science",
-    image: "/images/about_pics/headshots/phoebe.jpg",
-    linkedin: "https://www.linkedin.com/in/phoebeknoll/",
-  },
-];
+export const metadata: Metadata = { title: "Team", description: "The executive board and project teams behind URB Consulting." };
 
-const resources = [
-  {
-    name: "Centre for Urban Transformation",
-    description: "The World Economic Forum's hub for turning cities into engines of innovation and growth.",
-    url: "https://centres.weforum.org/centre-for-urban-transformation/home",
-  },
-  {
-    name: "Sidewalk Labs",
-    description: "Alphabet's urban-innovation company, and the birthplace of urban tech.",
-    url: "https://en.wikipedia.org/wiki/Sidewalk_Labs",
-  },
-  {
-    name: "B.S. in Urban Technology",
-    description: "Taubman College's degree at the intersection of cities, design, and technology.",
-    url: "https://taubmancollege.umich.edu/academics/urban-and-regional-planning/bachelor-of-science-in-urban-technology/",
-  },
-  {
-    name: "Bloomberg CityLab",
-    description: "Reporting on how cities work, from housing and transit to climate and design.",
-    url: "https://www.bloomberg.com/citylab",
-  },
-  {
-    name: "MIT Senseable City Lab",
-    description: "Research on how sensors, data, and design reshape cities.",
-    url: "https://senseable.mit.edu/",
-  },
-  {
-    name: "C40 Cities",
-    description: "A network of nearly 100 cities collaborating on climate action and urban transformation.",
-    url: "https://www.c40.org/",
-  },
-];
+function Card({ p, square }: { p: Person; square?: boolean }) {
+  return (
+    <div className="group flex flex-col gap-3">
+      <Photo
+        src={p.photo}
+        alt={p.name ?? "Team member"}
+        label={p.name ? "Headshot" : ""}
+        className={`${square ? "aspect-square rounded-[14px]" : "aspect-[4/5] rounded-2xl"} w-full grayscale transition duration-300 group-hover:grayscale-0 group-hover:ring-2 group-hover:ring-maize`}
+      />
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex flex-col gap-1">
+          <span className={`${square ? "text-[15px] font-semibold" : "text-[22px] font-bold tracking-[-0.025em]"} transition-colors group-hover:text-maize`}><Ph value={p.name}>Name</Ph></span>
+          <span className={square ? "font-mono text-[10.5px] uppercase tracking-[.05em] text-dim" : "text-[15px] text-sub"}>{p.role}</span>
+        </div>
+        {p.linkedin && (
+          <a href={p.linkedin} target="_blank" rel="noreferrer" aria-label={`${p.name} on LinkedIn`} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line-2 text-xs font-bold text-sub transition-colors hover:border-maize hover:text-maize">in</a>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export default function AboutPage() {
   return (
-    <main className="mx-auto max-w-7xl px-6 py-16 md:py-24">
-      <h1 className="text-4xl text-white md:text-7xl font-semibold leading-[1.1] tracking-tight">
-        What is URB Consulting?
-      </h1>
-
-      {/* Intro */}
-      <section className="mt-10 grid md:grid-cols-2 gap-10 items-center">
-        <div className="rounded-2xl overflow-hidden ring-1 ring-white/10 bg-white/5">
-          <Image src="/images/about_pics/groupM.jpg" alt="URB Consulting" width={1600} height={1500} className="w-full h-96 md:h-[600px] object-cover" />
+    <>
+      <section className="mx-auto flex max-w-[1280px] flex-col gap-10 px-4 pt-40 sm:px-8">
+        <div className="flex flex-col items-center gap-6 text-center">
+          <span className="eyebrow !text-maize">Who runs URB</span>
+          <h1 className="display text-[clamp(72px,11vw,170px)] !leading-[.84]"><RiseText text="Our team." /></h1>
         </div>
-        <div className="space-y-4">
-          <p className="text-lg md:text-xl text-foreground/90">
-            URB Consulting is rooted in the University of Michigan&apos;s Urban Technology program.
-            The founding of the club was inspired by a need for students in the Urban Tech program to gain professional experience.
-            We set out to create those opportunities ourselves by building a consulting group focused on
-            interdisciplinary projects for companies building technology spanning the physical and digital worlds.
-            <br /><br />
-            Now, we are proudly associated with the Taubman College of Architecture and Urban Planning,
-            the School of Information, and the College of Engineering, and we recruit members from across the
-            University&apos;s 19 colleges. Our strength is rooted in this diversity of backgrounds, with current members
-            having experience across technology, consulting, real estate, finance, startups, automotive, and more!
-          </p>
+        {/* Group photo removed until the new e-board photos are in. */}
+      </section>
+
+      <section className="mx-auto max-w-[1280px] px-4 py-28 sm:px-8">
+        <h2 className="display pb-10 text-[clamp(44px,6vw,88px)]">The Executive Board.</h2>
+        <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
+          {eboard.map((p, i) => <Reveal key={p.name} delay={(i % 4) * 70}><Card p={p} /></Reveal>)}
         </div>
       </section>
 
-      {/* Team */}
-      <section className="mt-24">
-        <SectionHeading eyebrow="The People" title="Meet the team" />
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {executiveBoard.map((member) => (
-            <TeamCard key={member.name} member={member} />
-          ))}
+      <section className="border-t border-line bg-[#0a0c10]">
+        <div className="mx-auto max-w-[1280px] px-4 py-28 sm:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-6 pb-10">
+            <h2 className="display text-[clamp(44px,6vw,88px)]">On the clock.</h2>
+            <p className="max-w-[440px] text-lg leading-relaxed text-sub">
+              <span className="font-semibold text-fg">{teamsTerm}:</span> one client per team, a PM running the work, and analysts doing it.
+            </p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {teams.map((t, i) => (
+              <Reveal key={i} delay={i * 80}>
+                <article className="card flex h-full flex-col gap-7 p-7">
+                  <div className="flex flex-col gap-2">
+                    <span className="text-[30px] font-extrabold leading-none tracking-[-0.04em]"><Ph value={t.client}>Client</Ph></span>
+                    <span className="text-[15px] leading-relaxed text-sub"><Ph value={t.blurb}>One line about the project</Ph></span>
+                  </div>
+                  <div className="flex pl-2" aria-hidden>
+                    {t.members.map((m, j) => (
+                      <Photo key={j} src={m.photo} alt="" label="" className={`-ml-2 h-12 w-12 rounded-full ring-[3px] ${j === 0 ? "ring-maize" : "ring-panel"}`} />
+                    ))}
+                  </div>
+                  <ul className="m-0 flex list-none flex-col p-0">
+                    {t.members.map((m, j) => (
+                      <li key={j} className="flex items-baseline justify-between gap-4 border-t border-line py-2.5 text-[15px]">
+                        <span className={j === 0 ? "font-semibold text-fg" : "text-fg"}><Ph value={m.name}>Name</Ph></span>
+                        <span className={`text-right text-[13px] ${j === 0 ? "text-maize" : "text-dim"}`}>{j === 0 ? "Project manager" : m.role.charAt(0) + m.role.slice(1).toLowerCase()}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Resources */}
-      <section className="mt-24">
-        <SectionHeading
-          eyebrow="Keep Learning"
-          title="Resources"
-          subtitle="A short reading list on cities, technology, and the organizations shaping urban tech."
-        />
-        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {resources.map((resource) => (
-            <a
-              key={resource.name}
-              href={resource.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-2xl border border-white/10 bg-white/5 p-6 hover:bg-white/10 transition-colors"
-            >
-              <h3 className="text-lg font-semibold tracking-tight text-white">{resource.name}</h3>
-              <p className="mt-2 text-sm text-muted">{resource.description}</p>
-              <span className="mt-4 inline-block text-sm text-urb-maize">Visit site →</span>
-            </a>
-          ))}
+      <section className="mx-auto max-w-[1280px] px-4 py-24 sm:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-7 rounded-[28px] bg-maize p-10 text-ink sm:p-14">
+          <h2 className="display max-w-[700px] text-[clamp(40px,5vw,72px)]">Your photo goes here next.</h2>
+          <Link href="/join/" className="btn bg-ink text-fg">See the rush line →</Link>
         </div>
       </section>
-    </main>
+    </>
   );
 }

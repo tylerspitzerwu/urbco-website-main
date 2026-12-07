@@ -1,84 +1,32 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import Image from "next/image";
-import { Geist, Geist_Mono } from "next/font/google";
-import MobileNav from "@/components/MobileNav";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import { Footer, Nav, SmoothScroll } from "@/components/chrome";
 
 export const metadata: Metadata = {
-  title: "URB Consulting | University of Michigan",
-  description:
-    "URB Consulting is the first and only urban technology consulting organization at the University of Michigan. We deliver pro-bono client projects, professional development, and community.",
   metadataBase: new URL("https://urbumich.com"),
+  title: { default: "URB Consulting | University of Michigan", template: "%s | URB Consulting" },
+  description:
+    "The fastest-growing tech consulting club at the University of Michigan. Pro-bono client projects, professional development, and community.",
   openGraph: {
     title: "URB Consulting | University of Michigan",
-    description:
-      "The first and only urban technology consulting organization at U-M. Pro-bono projects. Professional development. Community.",
+    description: "Consulting for what's next. Pro-bono client projects, professional development, and community.",
+    url: "https://urbumich.com/",
     type: "website",
-    url: "/",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "URB Consulting | University of Michigan",
-    description:
-      "Pro-bono urban tech consulting at U-M. Projects, professional development, and community.",
-  },
+  twitter: { card: "summary_large_image" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground min-h-screen flex flex-col`}>
-        <header className="sticky top-0 z-50 bg-background/70 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-white/10">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
-            <Link href="/" className="flex items-center gap-3">
-              <div className="h-12 w-12 sm:h-15 sm:w-15 rounded-md overflow-hidden relative">
-                <Image src="/images/LogoFinal_normal_circle.png" alt="URB logo" fill className="object-contain p-1" />
-              </div>
-              <span className="text-xl sm:text-3xl font-semibold tracking-tight">URB Consulting</span>
-            </Link>
-            <div className="flex items-center gap-8">
-              <nav className="hidden md:flex items-center gap-8 text-sm text-muted">
-                <Link href="/" className="hover:text-foreground transition-colors">Home</Link>
-                <Link href="/projects" className="hover:text-foreground transition-colors">Projects</Link>
-                <Link href="/f26rush" className="hover:text-foreground transition-colors">F26 Rush</Link>
-                <Link href="/about" className="hover:text-foreground transition-colors">About Us</Link>
-              </nav>
-              <Link href="/apply" className="hidden md:inline-flex items-center rounded-full bg-urb-maize text-urb-blue font-medium px-4 py-2 shadow-[0_0_0_1px_rgba(255,203,5,0.3)] hover:shadow-[0_0_0_3px_rgba(255,203,5,0.2)] transition-shadow">Apply Now →</Link>
-              <MobileNav />
-            </div>
-          </div>
-        </header>
-        <div className="flex-1">{children}</div>
-        <footer className="border-t border-white/10 mt-20">
-          <div className="mx-auto max-w-7xl px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted">
-            <div className="flex items-center gap-3">
-              <div className="h-8 w-8 rounded-md overflow-hidden relative">
-                <Image src="/images/LogoFinal_custom_bg.png" alt="URB logo" fill className="object-contain p-1" />
-              </div>
-              <span>URB Consulting @ The University of Michigan</span>
-            </div>
-                          <div className="flex items-center gap-6">
-                <a href="https://instagram.com/urb.consulting" target="_blank" rel="noopener noreferrer" className="hover:text-foreground">Instagram</a>
-                <a href="https://www.linkedin.com/company/urb-consulting" target="_blank" rel="noopener noreferrer" className="hover:text-foreground">LinkedIn</a>
-                <a href="mailto:urbumich@gmail.com" className="hover:text-foreground">urbumich@gmail.com</a>
-              </div>
-          </div>
-        </footer>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+      <body>
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-maize focus:px-4 focus:py-2 focus:text-ink">Skip to content</a>
+        <SmoothScroll />
+        <Nav />
+        <main id="main">{children}</main>
+        <Footer />
       </body>
     </html>
   );

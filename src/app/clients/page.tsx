@@ -1,31 +1,14 @@
-export default function ClientsPage() {
+import type { Metadata } from "next";
+import Link from "@/components/Lnk";
+
+// Old URL from the previous site. Sends visitors (and links already shared) to /projects/.
+export const metadata: Metadata = { title: "Clients", robots: { index: false } };
+
+export default function OldClients() {
   return (
-    <main className="mx-auto max-w-7xl px-6 py-16 md:py-24">
-      <header className="max-w-3xl">
-        <h1 className="text-3xl md:text-4xl font-semibold tracking-tight">For Clients</h1>
-        <p className="mt-4 text-muted">
-          Partner with a student consulting team to advance your mission. We deliver research, product strategy, and data-driven insights.
-        </p>
-      </header>
-      <section className="mt-12 grid md:grid-cols-3 gap-6">
-        <div className="rounded-2xl border border-white/10 p-6 bg-white/5">
-          <div className="text-lg font-semibold">Research</div>
-          <p className="mt-2 text-sm text-muted">Stakeholder interviews, surveys, and usability testing.</p>
-        </div>
-        <div className="rounded-2xl border border-white/10 p-6 bg-white/5">
-          <div className="text-lg font-semibold">Strategy</div>
-          <p className="mt-2 text-sm text-muted">Opportunity sizing, roadmaps, and success metrics.</p>
-        </div>
-        <div className="rounded-2xl border border-white/10 p-6 bg-white/5">
-          <div className="text-lg font-semibold">Data</div>
-          <p className="mt-2 text-sm text-muted">Analysis, dashboards, and spatial visualization.</p>
-        </div>
-      </section>
-      <section className="mt-12">
-        <a href="mailto:hello@urbumich.com" className="inline-flex items-center rounded-full bg-urb-maize text-urb-blue font-medium px-5 py-3 shadow-[0_0_0_1px_rgba(255,203,5,0.3)] hover:shadow-[0_0_0_3px_rgba(255,203,5,0.2)] transition-shadow">Start a project</a>
-      </section>
-    </main>
+    <section className="mx-auto max-w-[900px] px-4 pb-24 pt-40 sm:px-8">
+      <meta httpEquiv="refresh" content="0;url=/projects/" />
+      <p className="text-lg text-sub">Our client work has moved. <Link href="/projects/" className="font-semibold text-maize underline">See our projects →</Link></p>
+    </section>
   );
 }
-
-

@@ -1,0 +1,51 @@
+import type { Metadata } from "next";
+import Link from "@/components/Lnk";
+import { site } from "@/data/site";
+import { closedRush, majors, nextUp, openRush, rushTerm } from "@/data/rush";
+import { Ph, RiseText } from "@/components/basics";
+import { RushLine, Typewriter } from "@/components/join";
+
+export const metadata: Metadata = { title: "Join", description: "Rush URB Consulting. Any major, any year, no experience needed." };
+
+export default function JoinPage() {
+  return (
+    <>
+      <section className="mx-auto flex max-w-[1280px] flex-col items-center gap-6 px-4 pb-16 pt-40 text-center sm:px-8">
+        <span className="eyebrow !text-maize">{site.recruitingTerm} recruitment</span>
+        <h1 className="display text-[clamp(72px,11vw,170px)] !leading-[.84]"><RiseText text="Join URB." accent="URB" /></h1>
+        <p className="max-w-[620px] text-lg leading-relaxed text-sub sm:text-xl">UMich&apos;s fastest-growing tech consulting club wants to get to know you! Any major, any year, no experience needed.</p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Link href={site.applyUrl} className="btn btn-maize">Apply now →</Link>
+          <a href={site.interestFormUrl} target="_blank" rel="noreferrer" className="btn btn-ghost">Interest form</a>
+        </div>
+        <span className="eyebrow pt-6">Applications due <Ph value={site.applicationDeadline}>Date</Ph> · scroll to ride the rush line ↓</span>
+      </section>
+
+      <section className="mx-auto max-w-[1100px] px-4 pb-28 sm:px-8">
+        <h2 className="display pb-6 text-center text-[clamp(44px,6vw,88px)]">All aboard: the <span className="text-maize">{rushTerm} rush line.</span></h2>
+        <RushLine open={openRush} closed={closedRush} nextUp={nextUp} />
+      </section>
+
+      <section className="border-t border-line bg-[#0a0c10]">
+        <div className="mx-auto flex max-w-[1280px] flex-col gap-6 px-4 py-24 sm:px-8">
+          <h2 className="display max-w-[1000px] text-[clamp(36px,4.6vw,64px)] !leading-[.95]">
+            Not familiar with urban tech? No problem! We look for <span className="text-maize">problem-solvers</span> from a wide variety of majors!
+          </h2>
+          <p className="max-w-[760px] text-lg leading-relaxed text-sub">
+            We value members with unique perspectives, a bias to action, and an ambition to solve problems, regardless of major and level of familiarity with urban tech. We encourage anyone interested to apply!
+          </p>
+          <p className="text-[clamp(22px,2.6vw,32px)] font-medium tracking-tight">
+            Our current members are majoring in <Typewriter words={majors} />
+          </p>
+        </div>
+      </section>
+
+      <Link href={site.applyUrl} className="group block bg-maize px-4 pb-10 pt-16 text-ink sm:px-8">
+        <div className="mx-auto flex max-w-[1360px] flex-col gap-4">
+          <span className="font-mono text-[13px] uppercase tracking-[.06em]">Applications close {site.applicationDeadline ?? "soon"} · 11:59pm</span>
+          <span className="text-[11vw] font-black leading-[.82] tracking-[-0.065em] transition-transform duration-500 group-hover:translate-x-4">Apply now →</span>
+        </div>
+      </Link>
+    </>
+  );
+}
