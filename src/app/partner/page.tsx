@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "@/components/Lnk";
 import { site } from "@/data/site";
 import { clientNames, projects } from "@/data/projects";
-import { clientAsks, phases, services } from "@/data/content";
+import { clientAsks, clientQuote, partnerFaq, phases, services } from "@/data/content";
 import { Marquee, Ph, Photo, Reveal, RiseText } from "@/components/basics";
 import { ServicePicker } from "@/components/clients";
 
-export const metadata: Metadata = { title: "Partner", description: "Pro-bono strategy, software, and research projects from University of Michigan student teams." };
+export const metadata: Metadata = { title: "Partner", description: "Strategy, software, and research projects from University of Michigan student teams." };
 
 export default function WorkWithUs() {
   const c = site.clientContact;
@@ -17,7 +17,7 @@ export default function WorkWithUs() {
         <span className="eyebrow !text-maize">For startups, companies, and cities</span>
         <h1 className="display text-[clamp(64px,10vw,156px)] !leading-[.84]"><RiseText text="Partner with URB." accent="URB" /></h1>
         <p className="max-w-[660px] text-lg leading-relaxed text-sub sm:text-xl">
-          Put a Michigan team on what&apos;s next. Each semester, URB staffs student teams on pro-bono strategy, software, and research projects, and you get a dedicated team for the full semester.
+          Put a Michigan team on what&apos;s next. Each semester, URB staffs student teams on strategy, software, and research projects, and you get a dedicated team for the full semester.
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           <a href="#contact" className="btn btn-maize">Start a conversation →</a>
@@ -58,10 +58,30 @@ export default function WorkWithUs() {
             {clientAsks.map((a) => <li key={a} className="flex gap-3 text-base text-[#c9cdd4]"><span className="text-maize">→</span>{a}</li>)}
           </ul>
         </div>
-        <figure className="card m-0 flex min-w-0 flex-[1_1_420px] flex-col justify-between gap-6 p-8">
-          <blockquote className="text-2xl font-semibold leading-snug tracking-tight"><Ph>A one- or two-sentence quote from a past client</Ph></blockquote>
-          <figcaption className="flex items-center gap-3"><span className="ph h-11 w-11 rounded-full" /><span className="text-sm text-dim"><Ph>Name, title, client</Ph></span></figcaption>
-        </figure>
+        {clientQuote ? (
+          <figure className="card m-0 flex min-w-0 flex-[1_1_420px] flex-col justify-between gap-6 p-8">
+            <blockquote className="text-2xl font-semibold leading-snug tracking-tight">&ldquo;{clientQuote.quote}&rdquo;</blockquote>
+            <figcaption className="flex items-center gap-3">
+              {clientQuote.photo ? <Photo src={clientQuote.photo} alt={clientQuote.name} className="h-11 w-11 rounded-full" /> : null}
+              <span className="flex flex-col text-sm"><b>{clientQuote.name}</b><span className="text-dim">{clientQuote.title}</span></span>
+            </figcaption>
+          </figure>
+        ) : null}
+      </section>
+
+      <section className="mx-auto max-w-[1280px] px-4 pb-28 sm:px-8">
+        <h2 className="display pb-8 text-[clamp(40px,5vw,72px)]">Questions we get.</h2>
+        <div className="border-t border-line">
+          {partnerFaq.map((f) => (
+            <details key={f.q} className="faq group border-b border-line">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-xl font-bold tracking-[-0.02em] transition-colors hover:text-maize sm:text-2xl">
+                {f.q}
+                <span aria-hidden className="shrink-0 text-2xl text-maize transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p className="max-w-[760px] pb-7 text-lg leading-relaxed text-sub">{f.a}</p>
+            </details>
+          ))}
+        </div>
       </section>
 
       <section id="contact" className="mx-auto max-w-[1280px] scroll-mt-28 px-4 pb-28 sm:px-8">
@@ -75,12 +95,9 @@ export default function WorkWithUs() {
             <div className="flex min-w-0 flex-col gap-1.5">
               <span className="text-xl font-bold"><Ph value={c.name}>Name</Ph></span>
               <span className="eyebrow !text-[11px] !text-maize">{c.title}</span>
-              {c.email ? (
-                <a href={`mailto:${c.email}`} className="break-all text-base font-semibold underline underline-offset-4">{c.email}</a>
-              ) : (
-                <span className="text-base font-semibold"><Ph>email@umich.edu</Ph></span>
-              )}
-              <a href={`mailto:${site.email}`} className="text-sm text-sub hover:text-maize">or {site.email}</a>
+              {/* Until there's a personal email, the club inbox is the one to write to. */}
+              <a href={`mailto:${c.email ?? site.email}`} className="break-all text-base font-semibold underline underline-offset-4">{c.email ?? site.email}</a>
+              {c.email ? <a href={`mailto:${site.email}`} className="text-sm text-sub hover:text-maize">or {site.email}</a> : null}
             </div>
           </div>
         </div>

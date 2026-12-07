@@ -165,7 +165,8 @@ export function WorkRows({ items }: { items: Project[] }) {
 /* ---------- Trek photos that deal out as you scroll ---------- */
 function Dealt({ shot, i, p }: { shot: Shot; i: number; p: MotionValue<number> }) {
   const rot = [-9, 3, 10][i] ?? 0;
-  const left = [0, 22, 44][i] ?? 0;
+  // Start the first card in from the edge: its tilt pushes a corner past 0, where the section clips it.
+  const left = [6, 25, 44][i] ?? 0;
   const rotate = useTransform(p, [0, 1], [0, rot]);
   const x = useTransform(p, [0, 1], ["22%", "0%"]);
   return (
@@ -173,7 +174,7 @@ function Dealt({ shot, i, p }: { shot: Shot; i: number; p: MotionValue<number> }
       style={{ rotate, x, left: `${left}%`, top: [36, 6, 26][i] }}
       className={`absolute m-0 w-[50%] overflow-hidden rounded-[20px] border-[6px] ${i === 2 ? "border-maize" : "border-fg"}`}
     >
-      <Photo src={shot.photo} alt={`${shot.place}, ${shot.when}`} label={shot.place} className="aspect-[4/5] w-full" />
+      <Photo src={shot.photo} alt={`${shot.place}, ${shot.when}`} label={shot.place} className="aspect-[4/5] w-full" style={shot.focus ? { objectPosition: shot.focus } : undefined} />
       {i === 2 && <figcaption className="absolute bottom-3 left-3 rounded-lg bg-ink px-3 py-2 text-sm font-semibold">{shot.place}</figcaption>}
     </motion.figure>
   );

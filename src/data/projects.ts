@@ -19,6 +19,8 @@ export type Project = {
   tags: string[];
   featured?: number;
   image?: string | null; // deliverable screenshot; null = grey placeholder
+  /** Client logo, e.g. "/images/clients/fram.svg". Without one, the Partner page shows the name as a wordmark. */
+  logo?: string | null;
 };
 
 export const domains: Domain[] = ["Mobility", "Real Estate", "Energy", "AEC", "Government", "Public Tech"];
@@ -42,6 +44,7 @@ export const projects: Project[] = [
   },
   {
     id: "detroit-sustainability-map",
+    logo: "/images/clients/detroit.svg",
     partner: "City of Detroit",
     partnerUrl: "https://detroitmi.gov/government/mayors-office/office-sustainability",
     domain: "Government",
@@ -68,6 +71,7 @@ export const projects: Project[] = [
   },
   {
     id: "ebike-app-ux",
+    logo: "/images/clients/clip.svg",
     partner: "CLIP",
     partnerUrl: "https://clip.bike",
     domain: "Mobility",
@@ -106,6 +110,7 @@ export const projects: Project[] = [
   },
   {
     id: "multifamily-solar",
+    logo: "/images/clients/fram.png",
     partner: "Fram Energy",
     partnerUrl: "https://www.framenergy.com",
     domain: "Energy",
@@ -130,6 +135,7 @@ export const projects: Project[] = [
   },
   {
     id: "air-quality-market-entry",
+    logo: "/images/clients/justair.svg",
     partner: "JustAir",
     partnerUrl: "https://www.justair.co",
     domain: "Public Tech",

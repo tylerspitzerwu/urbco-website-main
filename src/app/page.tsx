@@ -1,10 +1,10 @@
 import Link from "@/components/Lnk";
 import { site } from "@/data/site";
-import { featured, clientNames, projects } from "@/data/projects";
+import { clientNames } from "@/data/projects";
 import { heroShots, pillars, nycTrek2026, trekCards, testimonials, hackTheLease, community } from "@/data/content";
 import { companyLogos as companies } from "@/data/logos";
 import { LogoMarquee, Marquee, SlowOnHover, Photo, Reveal, RiseText, SectionHead } from "@/components/basics";
-import { DealtCards, PhotoFrame, PinnedPanels, WorkRows } from "@/components/home";
+import { DealtCards, PhotoFrame, PinnedPanels } from "@/components/home";
 import { HeroStage, HeroHeadline } from "@/components/hero";
 
 export default function Home() {
@@ -35,16 +35,6 @@ export default function Home() {
         head={<SectionHead eyebrow="What membership is" title="A semester at URB." aside={<span className="eyebrow hidden lg:block">Scroll to slide through</span>} />}
       />
 
-      <section className="mx-auto max-w-[1280px] px-4 pb-28 pt-10 sm:px-8">
-        <SectionHead
-          eyebrow="Client engagements"
-          title="Shipped for real clients."
-          className="pb-8"
-          aside={<Link href="/projects/" className="btn btn-ghost">All {projects.length} projects →</Link>}
-        />
-        <WorkRows items={featured} />
-      </section>
-
       <section className="pb-28">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
           <SectionHead eyebrow="Our journeys" title="Where we've been." className="pb-10" />
@@ -56,13 +46,16 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-[1280px] px-4 pb-28 sm:px-8">
-        <Reveal className="flex flex-wrap overflow-hidden rounded-[28px] border border-line">
-          <div className="flex min-w-0 flex-[1.2_1_480px] flex-col gap-6 bg-panel p-8 sm:p-12">
+        <Reveal className="grid overflow-hidden rounded-[28px] border border-line sm:grid-cols-[1.3fr_1fr]">
+          <div className="flex min-w-0 flex-col gap-6 bg-panel p-8 sm:p-12">
             <span className="eyebrow !text-maize">We host events too · {hackTheLease.when}</span>
             <h2 className="display text-[clamp(52px,6.6vw,100px)] !leading-[.86]">Hack the <span className="text-maize">Lease.</span></h2>
             <p className="max-w-[540px] text-lg leading-relaxed text-sub">{hackTheLease.body}</p>
           </div>
-          <Photo src={hackTheLease.photo} alt="Hack the Lease teams presenting" label="Photo · Hack the Lease" className="min-h-[320px] flex-[1_1_380px]" />
+          {/* The photo takes the text's height beside it, so it never makes the card taller. */}
+          <div className="relative min-h-64">
+            <Photo src={hackTheLease.photo} alt="The Hack the Lease title slide on stage at the event" label="Photo · Hack the Lease" className="absolute inset-0 h-full w-full" style={{ objectPosition: "center 40%" }} />
+          </div>
         </Reveal>
       </section>
 

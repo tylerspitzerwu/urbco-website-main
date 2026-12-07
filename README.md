@@ -21,7 +21,7 @@ Everything you'd change each semester is in `src/data/`:
 | File | What's in it |
 | --- | --- |
 | `site.ts` | Headline and the rotating headline words (each tied to a real project), recruiting term, application deadline, Tally link, interest form, emails, Partner-page contact card, top-bar links |
-| `projects.ts` | All client projects. `featured: 1–5` puts a project in the homepage list. `lat`/`lng` place the map pin automatically. `image` adds a deliverable screenshot. |
+| `projects.ts` | All client projects. `lat`/`lng` place the map pin automatically. `image` adds a deliverable screenshot. |
 | `team.ts` | E-board (photo, role, LinkedIn) and this semester's project teams |
 | `rush.ts` | Rush line events (date/time/place), which event is "Next up", and the majors that type out on /join |
 | `content.ts` | Homepage photos, membership panels, treks, testimonials, Hack the Lease, Partner-page services |

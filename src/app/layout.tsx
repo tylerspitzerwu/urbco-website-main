@@ -8,10 +8,10 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://urbumich.com"),
   title: { default: "URB Consulting | University of Michigan", template: "%s | URB Consulting" },
   description:
-    "The fastest-growing tech consulting club at the University of Michigan. Pro-bono client projects, professional development, and community.",
+    "The fastest-growing tech consulting club at the University of Michigan. Client projects, professional development, and community.",
   openGraph: {
     title: "URB Consulting | University of Michigan",
-    description: "Consulting for what's next. Pro-bono client projects, professional development, and community.",
+    description: "Consulting for what's next. Client projects, professional development, and community.",
     url: "https://urbumich.com/",
     type: "website",
   },
