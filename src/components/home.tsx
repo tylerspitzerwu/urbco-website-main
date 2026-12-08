@@ -12,14 +12,13 @@ export function PhotoFrame({ shots, interval = 4500 }: { shots: Shot[]; interval
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
   const scale = useTransform(scrollYProgress, [0, 1], [0.86, 1]);
   useEffect(() => {
-    if (paused || reduce) return;
+    if (reduce) return; // keeps rotating under the cursor; a click changes i, which restarts the countdown
     const t = setTimeout(() => setI((n) => (n + 1) % shots.length), interval);
     return () => clearTimeout(t);
-  }, [i, paused, reduce, interval, shots.length]);
+  }, [i, reduce, interval, shots.length]);
   const s = shots[i];
   const go = (d: number) => setI((n) => (n + d + shots.length) % shots.length);
   // Clicking the photo steps through it: the left third goes back, anywhere else goes forward.
@@ -32,8 +31,6 @@ export function PhotoFrame({ shots, interval = 4500 }: { shots: Shot[]; interval
     <motion.div
       ref={ref}
       style={{ scale: reduce ? 1 : scale }}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
       onClick={onClick}
       className="relative aspect-[4/5] w-full cursor-pointer select-none overflow-hidden rounded-[22px] border border-line bg-panel-2 sm:aspect-[16/8]"
     >
@@ -58,12 +55,12 @@ export function PhotoFrame({ shots, interval = 4500 }: { shots: Shot[]; interval
             <button key={n} onClick={(e) => { e.stopPropagation(); setI(n); }} aria-label={`Show photo ${n + 1}: ${sh.place}`} className="flex h-11 flex-1 items-center">
               <span className="relative block h-1 w-full overflow-hidden rounded-full bg-fg/25">
                 <span
-                  key={`${i}-${paused}`}
+                  key={i}
                   className="absolute inset-y-0 left-0 rounded-full"
                   style={{
                     background: n < i ? "var(--color-fg)" : "var(--color-maize)",
-                    width: n < i ? "100%" : n === i ? (paused || reduce ? "100%" : undefined) : "0%",
-                    animation: n === i && !paused && !reduce ? `fill ${interval}ms linear forwards` : undefined,
+                    width: n < i ? "100%" : n === i ? (reduce ? "100%" : undefined) : "0%",
+                    animation: n === i && !reduce ? `fill ${interval}ms linear forwards` : undefined,
                   }}
                 />
               </span>
@@ -199,6 +196,12 @@ export function DealtCards({ shots }: { shots: Shot[] }) {
   const prev = () => setOrder((o) => [...o.slice(1), o[0]]); // back card comes to the top
   const toFront = (idx: number) => setOrder((o) => [...o.filter((x) => x !== idx), idx]);
   const front = order[n - 1];
+  const [dragging, setDragging] = useState(false);
+  useEffect(() => {
+    if (!dealt || reduce || dragging || n < 2) return;
+    const t = setTimeout(() => setOrder((o) => [o[n - 1], ...o.slice(0, n - 1)]), 4500);
+    return () => clearTimeout(t); // any change of photo (click, drag, arrows) restarts the countdown
+  }, [order, dealt, reduce, dragging, n]);
 
   return (
     <div>
@@ -219,7 +222,9 @@ export function DealtCards({ shots }: { shots: Shot[] }) {
               drag={isFront ? "x" : false}
               dragSnapToOrigin
               dragElastic={0.7}
+              onDragStart={() => setDragging(true)}
               onDragEnd={(_, info) => {
+                setDragging(false);
                 const dx = Math.abs(info.offset.x) > 70 ? info.offset.x : Math.abs(info.velocity.x) > 500 ? info.velocity.x : 0;
                 if (dx < 0) next(); else if (dx > 0) prev();
               }}
