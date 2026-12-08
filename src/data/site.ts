@@ -34,6 +34,9 @@ export const site = {
   interestFormUrl:
     "https://docs.google.com/forms/d/e/1FAIpQLSe_oYZDCmPuZW4uZrw5hjEQI5K_2umwy_V5C0tYw4y9y3a5Qw/viewform",
 
+  // Members portal. Switch to https://portal.urbumich.com once its DNS record is added at Namecheap.
+  portalUrl: "https://urb-portal.vercel.app",
+
   // Contact
   email: "urbumich@gmail.com",
   instagram: "https://instagram.com/urb.consulting",

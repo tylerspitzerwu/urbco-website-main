@@ -85,18 +85,26 @@ export function Nav() {
       className="fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-4 transition-transform duration-300"
       style={{ transform: hidden ? "translateY(-130%)" : "none" }}
     >
-      <nav aria-label="Main" className="flex items-center gap-0.5 rounded-[20px] border border-line-2 bg-[#141821]/90 p-1 text-[13.5px] font-semibold sm:p-1.5 shadow-[0_16px_40px_rgba(0,0,0,.55)] backdrop-blur-md sm:gap-1 sm:text-[15px]">
-        <Link href="/" aria-label="URB Consulting, home" className="group mr-0.5 block border-r border-line-2 py-1 pl-0.5 pr-2 outline-none sm:mr-1 sm:pl-1 sm:pr-3">
+      <nav aria-label="Main" className="flex items-center gap-0.5 rounded-[20px] border border-line-2 bg-[#141821]/90 p-1 text-[13.5px] max-[359px]:text-[12.5px] font-semibold sm:p-1.5 shadow-[0_16px_40px_rgba(0,0,0,.55)] backdrop-blur-md sm:gap-1 sm:text-[15px]">
+        <Link href="/" aria-label="URB Consulting, home" className="group mr-0.5 block border-r border-line-2 py-1 pl-0.5 pr-2 max-[359px]:pr-1.5 outline-none sm:mr-1 sm:pl-1 sm:pr-3">
           <span className="block sm:hidden"><Logo size={30} /></span><span className="hidden sm:block"><Logo size={38} /></span>
         </Link>
         {nav.map((n) => (
           <Link key={n.href} href={n.href} aria-current={active(n.href) ? "page" : undefined}
-            className={`rounded-xl px-2.5 py-2.5 transition-[transform,color,background-color] duration-200 hover:-translate-y-0.5 sm:px-4 ${active(n.href) ? "bg-line text-fg" : "text-sub hover:bg-line hover:text-fg"}`}>
+            className={`rounded-xl px-2 py-2.5 max-[359px]:px-1.5 transition-[transform,color,background-color] duration-200 hover:-translate-y-0.5 sm:px-4 ${active(n.href) ? "bg-line text-fg" : "text-sub hover:bg-line hover:text-fg"}`}>
             {n.label}
           </Link>
         ))}
+        <a href={site.portalUrl} aria-label="Member sign-in" title="Member sign-in"
+          className="flex items-center gap-2 rounded-xl px-2 py-2.5 max-[359px]:px-1.5 text-sub transition-[transform,color,background-color] duration-200 hover:-translate-y-0.5 hover:bg-line hover:text-fg sm:px-3.5">
+          <svg viewBox="0 0 20 20" className="h-[18px] w-[18px] shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <circle cx="10" cy="6.5" r="3.2" />
+            <path d="M3.5 17c.8-3.3 3.4-5.2 6.5-5.2s5.7 1.9 6.5 5.2" />
+          </svg>
+          <span className="hidden lg:inline">Sign in</span>
+        </a>
         <Link href={joinLink.href} aria-current={active(joinLink.href) ? "page" : undefined}
-          className="ml-0.5 whitespace-nowrap rounded-[14px] bg-maize px-3.5 py-2.5 text-ink transition-colors hover:bg-[#ffd83d] sm:ml-1 sm:px-5">
+          className="ml-0.5 whitespace-nowrap rounded-[14px] bg-maize px-3.5 py-2.5 max-[359px]:px-2.5 text-ink transition-colors hover:bg-[#ffd83d] sm:ml-1 sm:px-5">
           {joinLink.label} →
         </Link>
       </nav>
@@ -119,6 +127,7 @@ export function Footer() {
           {[{ href: "/", label: "Home" }, ...nav, joinLink].map((n) => <Link key={n.href} href={n.href} className="text-sub hover:text-maize">{n.label}</Link>)}
           <a href={site.instagram} className="text-sub hover:text-maize" target="_blank" rel="noreferrer">Instagram</a>
           <a href={site.linkedin} className="text-sub hover:text-maize" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href={site.portalUrl} className="text-sub hover:text-maize">Member sign-in</a>
           <a href={`mailto:${site.email}`} className="text-sub hover:text-maize">{site.email}</a>
         </div>
       </div>
