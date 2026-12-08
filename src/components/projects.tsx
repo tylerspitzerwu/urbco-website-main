@@ -68,7 +68,7 @@ export function ProjectExplorer({ projects, domains, map }: { projects: Project[
             <p className="max-w-[380px] text-base leading-relaxed text-sub">Tap a city to see its projects. Pins come from real coordinates, so they line up at every screen size.</p>
           </div>
           <div className="mt-10 grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
-            <div className="relative w-full overflow-hidden rounded-3xl border border-line bg-panel" style={{ aspectRatio: `${map.w} / ${map.h}` }}>
+            <div className="@container relative w-full overflow-hidden rounded-3xl border border-line bg-panel" style={{ aspectRatio: `${map.w} / ${map.h}` }}>
               <svg viewBox={`0 0 ${map.w} ${map.h}`} className="absolute inset-0 h-full w-full" aria-hidden>
                 <path d={map.dots} stroke="#2a303a" strokeWidth={5.2} strokeLinecap="round" />
               </svg>
@@ -149,6 +149,14 @@ export function ProjectExplorer({ projects, domains, map }: { projects: Project[
   );
 }
 
+// Where a pin's label sits; usmap.ts picks the side that doesn't cover another pin or label.
+const LABEL_AT: Record<Pin["side"], string> = {
+  below: "top-12",
+  above: "bottom-12",
+  left: "right-[calc(100%-2px)] top-1/2 -translate-y-1/2",
+  right: "left-[calc(100%-2px)] top-1/2 -translate-y-1/2",
+};
+
 function MapPin({ pin, n, on, onPick, small }: { pin: Pin; n: number; on: boolean; onPick: () => void; small?: boolean }) {
   const size = useMemo(() => (small ? 28 : n > 3 ? 36 : n > 1 ? 30 : 24), [n, small]);
   return (
@@ -163,7 +171,7 @@ function MapPin({ pin, n, on, onPick, small }: { pin: Pin; n: number; on: boolea
       <span className="relative flex items-center justify-center rounded-full text-[13px] font-extrabold text-ink transition-colors" style={{ width: size, height: size, background: on ? "var(--color-maize)" : "var(--color-fg)" }}>
         {n || ""}
       </span>
-      <span className={`absolute top-12 whitespace-nowrap font-mono text-[10px] uppercase tracking-[.05em] ${on ? "text-maize" : "text-sub"} ${small ? "" : "hidden sm:block"}`}>{pin.label}</span>
+      <span className={`absolute whitespace-nowrap font-mono text-[10px] uppercase tracking-[.05em] ${LABEL_AT[pin.side]} ${on ? "text-maize" : "text-sub"} ${small ? "" : "hidden @min-[720px]:block"}`}>{pin.label}</span>
     </button>
   );
 }

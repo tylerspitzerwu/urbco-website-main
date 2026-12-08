@@ -84,7 +84,7 @@ export default function AboutPage() {
       <section className="mx-auto max-w-[1280px] px-4 py-24 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-7 rounded-[28px] bg-maize p-10 text-ink sm:p-14">
           <h2 className="display max-w-[700px] text-[clamp(40px,5vw,72px)]">Your photo goes here next.</h2>
-          <Link href="/join/" className="btn bg-ink text-fg">See the rush line →</Link>
+          <Link href="/join/" className="btn bg-ink text-fg">Sign up for Rush →</Link>
         </div>
       </section>
     </>
