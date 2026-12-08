@@ -30,12 +30,18 @@ function dotPath(proj: GeoProjection, w: number, h: number, step: number) {
   return d;
 }
 
+// Canadian province codes: a pin in Canada keeps its province in the label ("Victoria, BC").
+const PROVINCES = new Set(["AB", "BC", "MB", "NB", "NL", "NS", "NT", "NU", "ON", "PE", "QC", "SK", "YT"]);
+const abroad = (city: string) => PROVINCES.has(city.split(", ").pop() ?? "");
+
 export function buildMap(projects: Project[]): MapData {
   const W = 960, H = 600;
-  const proj = geoAlbersUsa().fitExtent([[10, 10], [W - 10, H - 10]], nation as never);
+  // Extra room at the top so a pin just over the Canadian border (Victoria, BC) isn't against the edge.
+  const proj = geoAlbersUsa().fitExtent([[10, 44], [W - 10, H - 10]], nation as never);
   const cities = new Map<string, { lat: number; lng: number }>();
   projects.filter((p) => p.onMap !== false).forEach((p) => cities.set(p.city, { lat: p.lat, lng: p.lng }));
-  // Cities outside the US (the projection returns null) get no pin; their projects still show in the grid.
+  // geoAlbersUsa also places cities just over the border (Victoria, BC). Ones further away come back null and
+  // get no pin; their projects still show in the grid.
   const pts = [...cities.entries()].flatMap(([city, c]) => {
     const xy = proj([c.lng, c.lat]);
     return xy ? [{ city, x: xy[0], y: xy[1], lat: c.lat, lng: c.lng }] : [];
@@ -49,7 +55,7 @@ export function buildMap(projects: Project[]): MapData {
   });
   const short = (c: string) => c.split(",")[0];
   const pins: Pin[] = groups.map((g) => {
-    const label = g.length > 1 ? g.map((p) => REGION_LABELS[p.city]).find(Boolean) ?? g.map((p) => short(p.city)).join(" + ") : short(g[0].city);
+    const label = g.length > 1 ? g.map((p) => REGION_LABELS[p.city]).find(Boolean) ?? g.map((p) => short(p.city)).join(" + ") : abroad(g[0].city) ? g[0].city : short(g[0].city); // keep "BC" so a pin outside the US says where it is
     return {
       key: g.map((p) => p.city).join("|"),
       label,

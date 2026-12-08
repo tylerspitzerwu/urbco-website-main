@@ -3,6 +3,7 @@
 import { scrollToElement } from "@/components/chrome";
 import { useMemo, useState } from "react";
 import { Photo } from "./basics";
+import { img } from "@/data/site";
 import type { Domain, Project } from "@/data/projects";
 import type { MapData, Pin } from "@/lib/usmap";
 
@@ -123,7 +124,12 @@ export function ProjectExplorer({ projects, domains, map }: { projects: Project[
               className="group flex scroll-mt-28 flex-col overflow-hidden rounded-[20px] border border-line bg-panel transition duration-300 hover:-translate-y-1 hover:border-maize target:border-maize"
             >
               <div className="relative flex aspect-[16/9] items-center justify-center border-b border-line bg-[#0a0c10]">
-                <span className="px-6 text-center text-[30px] font-extrabold tracking-[-0.04em] text-faint transition-colors group-hover:text-maize">{p.partner}</span>
+                {p.logo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={img(p.logo) ?? undefined} alt={`${p.partner} logo`} className="max-h-[38%] max-w-[52%] object-contain transition-transform duration-300 group-hover:scale-105" />
+                ) : (
+                  <span className="px-6 text-center text-[30px] font-extrabold tracking-[-0.04em] text-faint transition-colors group-hover:text-maize">{p.partner}</span>
+                )}
                 <span className="eyebrow absolute left-4 top-3 !text-[10px]">{p.domain}</span>
                 <span className="eyebrow absolute right-4 top-3 !text-[10px]">{p.city}</span>
                 {p.current && <span className="absolute bottom-3 left-4 rounded-md bg-maize px-2 py-1 font-mono text-[10.5px] uppercase tracking-[.06em] text-ink">{p.current}</span>}
