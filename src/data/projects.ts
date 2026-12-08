@@ -99,7 +99,7 @@ export const projects: Project[] = [
     partnerUrl: "https://www.weforum.org",
     logo: "/images/clients/wef.svg",
     domain: "Government",
-    city: "Houston, TX", lat: 29.7604, lng: -95.3698,
+    ...NYC,
     title: "Brain Economy Playbook",
     short: "A brain-health playbook for cities",
     description:
@@ -113,7 +113,7 @@ export const projects: Project[] = [
     partnerUrl: null,
     logo: "/images/clients/throne.svg",
     domain: "Government",
-    ...NYC,
+    city: "Washington, D.C.", lat: 38.9072, lng: -77.0369,
     title: "Restroom Operations Funding Playbook",
     short: "How cities can fund public restrooms",
     description:
@@ -287,8 +287,5 @@ export const featured = projects
   .filter((p) => p.featured)
   .sort((a, b) => (a.featured ?? 0) - (b.featured ?? 0));
 
-// Clients shown in rotating logo strips (current clients included).
-export const clientNames = [
-  "DroneDeploy", "City of Detroit", "Throne Labs", "40 Acres", "Hanbury", "City of Ann Arbor",
-  "ESSPI", "CLIP", "JustAir", "Mira Intel", "Fram Energy", "Politics on the Go",
-];
+// Every client we've worked with, current ones included, in project order (each name once). Feeds the logo strips.
+export const clientNames = [...new Set(projects.map((p) => p.partner))];

@@ -53,7 +53,8 @@ export function buildMap(projects: Project[]): MapData {
     const g = groups.find((gr) => gr.some((q) => Math.hypot(q.x - p.x, q.y - p.y) < 28));
     if (g) g.push(p); else groups.push([p]);
   });
-  const short = (c: string) => c.split(",")[0];
+  // "Washington" alone would read as the state, so D.C. keeps its full name.
+  const short = (c: string) => (c === "Washington, D.C." ? c : c.split(",")[0]);
   const pins: Pin[] = groups.map((g) => {
     const label = g.length > 1 ? g.map((p) => REGION_LABELS[p.city]).find(Boolean) ?? g.map((p) => short(p.city)).join(" + ") : abroad(g[0].city) ? g[0].city : short(g[0].city); // keep "BC" so a pin outside the US says where it is
     return {

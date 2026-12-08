@@ -1,9 +1,8 @@
 import Link from "@/components/Lnk";
 import { site } from "@/data/site";
-import { clientNames } from "@/data/projects";
 import { heroShots, pillars, nycTrek2026, trekCards, testimonials, hackTheLease, community } from "@/data/content";
 import { companyLogos as companies } from "@/data/logos";
-import { LogoMarquee, Marquee, SlowOnHover, Photo, Reveal, RiseText, SectionHead } from "@/components/basics";
+import { LogoMarquee, SlowOnHover, Photo, Reveal, RiseText, SectionHead } from "@/components/basics";
 import { DealtCards, PhotoFrame, PinnedPanels } from "@/components/home";
 import { HeroStage, HeroHeadline } from "@/components/hero";
 
@@ -115,7 +114,6 @@ export default function Home() {
           </span>
           <span className="font-semibold text-maize">Partner with us →</span>
         </Link>
-        <div className="mt-6"><Marquee items={clientNames} duration={50} label="Past clients" /></div>
       </section>
 
       <Link href="/join/" className="group block bg-maize px-4 pb-10 pt-16 text-ink sm:px-8">
