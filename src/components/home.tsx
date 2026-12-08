@@ -14,11 +14,14 @@ export function PhotoFrame({ shots, interval = 4500 }: { shots: Shot[]; interval
   const [i, setI] = useState(0);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
   const scale = useTransform(scrollYProgress, [0, 1], [0.86, 1]);
+  // Holds on the first photo until it's scrolled into view, and pauses again when scrolled away.
+  const seen = useInView(ref, { amount: 0.6 });
+  const running = seen && !reduce;
   useEffect(() => {
-    if (reduce) return; // keeps rotating under the cursor; a click changes i, which restarts the countdown
+    if (!running) return; // keeps rotating under the cursor; a click changes i, which restarts the countdown
     const t = setTimeout(() => setI((n) => (n + 1) % shots.length), interval);
     return () => clearTimeout(t);
-  }, [i, reduce, interval, shots.length]);
+  }, [i, running, interval, shots.length]);
   const s = shots[i];
   const go = (d: number) => setI((n) => (n + d + shots.length) % shots.length);
   // Clicking the photo steps through it: the left third goes back, anywhere else goes forward.
@@ -55,12 +58,12 @@ export function PhotoFrame({ shots, interval = 4500 }: { shots: Shot[]; interval
             <button key={n} onClick={(e) => { e.stopPropagation(); setI(n); }} aria-label={`Show photo ${n + 1}: ${sh.place}`} className="flex h-11 flex-1 items-center">
               <span className="relative block h-1 w-full overflow-hidden rounded-full bg-fg/25">
                 <span
-                  key={i}
+                  key={`${i}-${running}`}
                   className="absolute inset-y-0 left-0 rounded-full"
                   style={{
                     background: n < i ? "var(--color-fg)" : "var(--color-maize)",
-                    width: n < i ? "100%" : n === i ? (reduce ? "100%" : undefined) : "0%",
-                    animation: n === i && !reduce ? `fill ${interval}ms linear forwards` : undefined,
+                    width: n < i ? "100%" : n === i ? (reduce ? "100%" : running ? undefined : "0%") : "0%",
+                    animation: n === i && running ? `fill ${interval}ms linear forwards` : undefined,
                   }}
                 />
               </span>
@@ -132,7 +135,7 @@ export function PinnedPanels({ items, head }: { items: { title: string; body: st
     );
   }
   return (
-    <section ref={ref} className="relative" style={{ height: `${100 + items.length * 30}vh` }}>
+    <section ref={ref} className="relative" style={{ height: `${100 + items.length * 18}vh` }}>
       <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
         <div className="mx-auto w-full max-w-[1280px] px-8">{head}</div>
         <div className="mx-auto mt-10 w-full max-w-[1280px] px-8">
@@ -189,6 +192,7 @@ export function DealtCards({ shots }: { shots: Shot[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const dealt = useInView(ref, { once: true, amount: 0.35 }) || !!reduce;
+  const onScreen = useInView(ref, { amount: 0.35 }); // rotates only while the deck is on screen
   const n = shots.length;
   // Card indices from back to front; the last one is on top.
   const [order, setOrder] = useState(() => shots.map((_, i) => i));
@@ -198,10 +202,10 @@ export function DealtCards({ shots }: { shots: Shot[] }) {
   const front = order[n - 1];
   const [dragging, setDragging] = useState(false);
   useEffect(() => {
-    if (!dealt || reduce || dragging || n < 2) return;
+    if (!dealt || !onScreen || reduce || dragging || n < 2) return;
     const t = setTimeout(() => setOrder((o) => [o[n - 1], ...o.slice(0, n - 1)]), 4500);
     return () => clearTimeout(t); // any change of photo (click, drag, arrows) restarts the countdown
-  }, [order, dealt, reduce, dragging, n]);
+  }, [order, dealt, onScreen, reduce, dragging, n]);
 
   return (
     <div>
