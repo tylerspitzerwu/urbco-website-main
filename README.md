@@ -40,6 +40,6 @@ Any field set to `null` shows a grey placeholder, so the site never looks broken
 - The map is generated at build time from `projects.ts` with an Albers USA projection, so pins always line up. Cities closer than ~28px are grouped, and the biggest group gets a zoomed panel.
 - "Where we've been" uses the real company logos (grey silhouettes that show their real colors on hover; rows slow down on hover). To add one, add an entry to `logos.ts` (a transparent PNG/WebP silhouette data URI, a same-size full-color `color` data URI, and display width and height).
 - The top bar is one floating dock: URB cube (Home) | Projects · Team · Partner | maize Join. Links live in `nav` and `joinLink` in `site.ts`.
-- The browser-tab icon is `src/app/icon.png` (maize cube); `apple-icon.png` is the iPhone home-screen icon.
+- The browser-tab icon is `src/app/icon.png` (white URB cube on a dark tile, same colours as the nav logo); `apple-icon.png` is the iPhone home-screen icon.
 - `NEXT_PUBLIC_PREVIEW=1` and `../mkpreview.py` were only used to make Claude preview builds. Ignore them for the real deploy.
 - `NEXT_PUBLIC_IMG_BASE` is empty by default, so images load from this site's own `public/images/`. The preview set it to https://urbumich.com to borrow the live photos.
