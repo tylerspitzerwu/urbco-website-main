@@ -2,7 +2,7 @@
 
 import Link from "@/components/Lnk";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { motion, useInView, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { Photo } from "./basics";
 import type { Shot } from "@/data/content";
 import type { Project } from "@/data/projects";
@@ -162,31 +162,63 @@ export function WorkRows({ items }: { items: Project[] }) {
   );
 }
 
-/* ---------- Trek photos that deal out as you scroll ---------- */
-function Dealt({ shot, i, p }: { shot: Shot; i: number; p: MotionValue<number> }) {
-  const rot = [-9, 3, 10][i] ?? 0;
-  // Start the first card in from the edge: its tilt pushes a corner past 0, where the section clips it.
-  const left = [6, 25, 44][i] ?? 0;
-  const rotate = useTransform(p, [0, 1], [0, rot]);
-  const x = useTransform(p, [0, 1], ["22%", "0%"]);
-  return (
-    <motion.figure
-      style={{ rotate, x, left: `${left}%`, top: [36, 6, 26][i] }}
-      className={`absolute m-0 w-[50%] overflow-hidden rounded-[20px] border-[6px] ${i === 2 ? "border-maize" : "border-fg"}`}
-    >
-      <Photo src={shot.photo} alt={`${shot.place}, ${shot.when}`} label={shot.place} className="aspect-[4/5] w-full" style={shot.focus ? { objectPosition: shot.focus } : undefined} />
-      {i === 2 && <figcaption className="absolute bottom-3 left-3 rounded-lg bg-ink px-3 py-2 text-sm font-semibold">{shot.place}</figcaption>}
-    </motion.figure>
-  );
-}
+/* ---------- Trek photos: deal out when scrolled into view, then swipe through ---------- */
+// Where the back, middle and front cards sit. The first starts in from the edge: its tilt pushes a corner past 0, where the section clips it.
+const SLOTS = [{ left: 6, top: 36, rotate: -9 }, { left: 25, top: 6, rotate: 3 }, { left: 44, top: 26, rotate: 10 }];
+
 export function DealtCards({ shots }: { shots: Shot[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
-  const p = useTransform(scrollYProgress, (v) => (reduce ? 1 : v));
+  const dealt = useInView(ref, { once: true, amount: 0.35 }) || !!reduce;
+  const n = shots.length;
+  // Card indices from back to front; the last one is on top.
+  const [order, setOrder] = useState(() => shots.map((_, i) => i));
+  const next = () => setOrder((o) => [o[n - 1], ...o.slice(0, n - 1)]); // top card goes to the back
+  const prev = () => setOrder((o) => [...o.slice(1), o[0]]); // back card comes to the top
+  const toFront = (idx: number) => setOrder((o) => [...o.filter((x) => x !== idx), idx]);
+  const front = order[n - 1];
+
   return (
-    <div ref={ref} className="relative h-[360px] sm:h-[440px]">
-      {shots.slice(0, 3).map((s, i) => <Dealt key={i} shot={s} i={i} p={p} />)}
+    <div>
+      <div ref={ref} className="relative aspect-[100/74]">
+        {shots.map((s, idx) => {
+          const pos = order.indexOf(idx);
+          const isFront = pos === n - 1;
+          const slot = SLOTS[Math.max(0, pos - (n - SLOTS.length))];
+          return (
+            <motion.figure
+              key={idx}
+              initial={false}
+              animate={dealt
+                ? { left: `${slot.left}%`, top: slot.top, rotate: slot.rotate, opacity: pos < n - SLOTS.length ? 0 : 1 }
+                : { left: "36%", top: 20, rotate: 0, opacity: 1 }}
+              transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 240, damping: 28 }}
+              style={{ zIndex: pos }}
+              drag={isFront ? "x" : false}
+              dragSnapToOrigin
+              dragElastic={0.7}
+              onDragEnd={(_, info) => { if (Math.abs(info.offset.x) > 70 || Math.abs(info.velocity.x) > 500) next(); }}
+              onTap={() => { if (!isFront) toFront(idx); }}
+              className={`absolute m-0 w-[50%] touch-pan-y select-none overflow-hidden rounded-[20px] border-[6px] transition-colors duration-300 ${isFront ? "cursor-grab border-maize active:cursor-grabbing" : "cursor-pointer border-fg"}`}
+            >
+              <Photo src={s.photo} alt={`${s.place}, ${s.when}`} label={s.place} className="pointer-events-none aspect-[4/5] w-full" style={s.focus ? { objectPosition: s.focus } : undefined} />
+              <figcaption className={`absolute bottom-3 left-3 rounded-lg bg-ink px-3 py-2 text-sm font-semibold transition-opacity duration-300 ${isFront ? "opacity-100" : "opacity-0"}`}>{s.place}</figcaption>
+            </motion.figure>
+          );
+        })}
+      </div>
+      {n > 1 && (
+        <div className="mt-6 flex items-center justify-center gap-4">
+          <button type="button" onClick={prev} aria-label="Previous photo" className="grid h-10 w-10 place-items-center rounded-full border border-line-2 text-sub transition-colors hover:border-maize hover:text-maize">←</button>
+          <div className="flex gap-2" role="tablist" aria-label="Trek photos">
+            {shots.map((s, idx) => (
+              <button key={idx} type="button" role="tab" aria-selected={idx === front} aria-label={s.place} onClick={() => toFront(idx)}
+                className={`h-2 rounded-full transition-all duration-300 ${idx === front ? "w-6 bg-maize" : "w-2 bg-line-2 hover:bg-sub"}`} />
+            ))}
+          </div>
+          <button type="button" onClick={next} aria-label="Next photo" className="grid h-10 w-10 place-items-center rounded-full border border-line-2 text-sub transition-colors hover:border-maize hover:text-maize">→</button>
+        </div>
+      )}
     </div>
   );
 }
