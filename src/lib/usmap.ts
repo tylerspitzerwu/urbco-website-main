@@ -10,7 +10,8 @@ export type Pin = { key: string; label: string; x: number; y: number; cities: st
 export type MapData = { w: number; h: number; dots: string; pins: Pin[]; inset: { w: number; h: number; dots: string; pins: Pin[]; label: string } | null };
 
 // Friendly names for clusters of nearby cities.
-const REGION_LABELS: Record<string, string> = { "Detroit, MI": "SE Michigan" };
+// Name a cluster of nearby cities as one region on the main map.
+const REGION_LABELS: Record<string, string> = { "Detroit, MI": "SE Michigan", "San Francisco, CA": "Bay Area", "San Jose, CA": "Bay Area" };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const topo = us as any;
