@@ -135,12 +135,12 @@ export function Footer() {
           </Link>
           <span className="text-sub">@ The University of Michigan</span>
         </div>
-        <div className="grid grid-cols-2 gap-x-14 gap-y-3 text-sm sm:grid-cols-3">
-          {[{ href: "/", label: "Home" }, ...nav, joinLink].map((n) => <Link key={n.href} href={n.href} className="text-sub hover:text-maize">{n.label}</Link>)}
-          <a href={site.instagram} className="text-sub hover:text-maize" target="_blank" rel="noreferrer">Instagram</a>
-          <a href={site.linkedin} className="text-sub hover:text-maize" target="_blank" rel="noreferrer">LinkedIn</a>
-          <a href={site.portalUrl} className="text-sub hover:text-maize">Member sign-in</a>
-          <a href={`mailto:${site.email}`} className="text-sub hover:text-maize">{site.email}</a>
+        <div className="grid grid-cols-2 gap-x-14 gap-y-0 text-sm sm:gap-y-3 sm:grid-cols-3">
+          {[{ href: "/", label: "Home" }, ...nav, joinLink].map((n) => <Link key={n.href} href={n.href} className="py-2 text-sub hover:text-maize sm:py-0">{n.label}</Link>)}
+          <a href={site.instagram} className="py-2 text-sub hover:text-maize sm:py-0" target="_blank" rel="noreferrer">Instagram</a>
+          <a href={site.linkedin} className="py-2 text-sub hover:text-maize sm:py-0" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href={site.portalUrl} className="py-2 text-sub hover:text-maize sm:py-0">Member sign-in</a>
+          <a href={`mailto:${site.email}`} className="py-2 text-sub hover:text-maize sm:py-0">{site.email}</a>
         </div>
       </div>
     </footer>
