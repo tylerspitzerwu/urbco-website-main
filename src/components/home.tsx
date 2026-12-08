@@ -9,20 +9,23 @@ import type { Project } from "@/data/projects";
 import { glideToCenter } from "./chrome";
 
 /* ---------- Homepage intro: hold on the hero, then glide down to this ---------- */
-// Once a visit, only from the very top, and never once the visitor has scrolled, tapped or pressed a key.
+// Every time the homepage loads (reloads too), unless the visitor scrolls, taps or presses a key during the hold.
 export function IntroGlide({ children, hold = 1500 }: { children: ReactNode; hold?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (window.location.hash || window.scrollY > 4 || sessionStorage.getItem("urb-intro")) return;
+    if (window.location.hash) return;
+    // Every load starts at the top and plays the glide, reloads included: don't let the browser restore the old spot.
+    history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
     const events = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
     const cancel = () => { clearTimeout(t); events.forEach((e) => window.removeEventListener(e, cancel)); };
     const t = setTimeout(() => {
       cancel();
       if (window.scrollY > 4 || !ref.current) return;
-      if (glideToCenter(ref.current)) sessionStorage.setItem("urb-intro", "1");
+      glideToCenter(ref.current);
     }, hold);
     events.forEach((e) => window.addEventListener(e, cancel, { passive: true }));
-    return cancel;
+    return () => { cancel(); history.scrollRestoration = "auto"; };
   }, [hold]);
   return <div ref={ref}>{children}</div>;
 }
