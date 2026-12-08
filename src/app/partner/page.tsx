@@ -95,9 +95,8 @@ export default function WorkWithUs() {
             <div className="flex min-w-0 flex-col gap-1.5">
               <span className="text-xl font-bold"><Ph value={c.name}>Name</Ph></span>
               <span className="eyebrow !text-[11px] !text-maize">{c.title}</span>
-              {/* Until there's a personal email, the club inbox is the one to write to. */}
+              {/* Falls back to the club inbox when there's no personal email. */}
               <a href={`mailto:${c.email ?? site.email}`} className="break-all text-base font-semibold underline underline-offset-4">{c.email ?? site.email}</a>
-              {c.email ? <a href={`mailto:${site.email}`} className="text-sm text-sub hover:text-maize">or {site.email}</a> : null}
             </div>
           </div>
         </div>

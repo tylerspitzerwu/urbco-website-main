@@ -49,7 +49,7 @@ export const site = {
   clientContact: {
     name: "Ethan Sapp" as string | null,
     title: "VP of Client Relations",
-    email: null as string | null,
+    email: "ethnsapp@umich.edu" as string | null,
     linkedin: "https://www.linkedin.com/in/ethansapp/" as string | null,
     photo: "/images/about_pics/headshots/ethan.jpg" as string | null,
   },
