@@ -6,6 +6,26 @@ import { motion, useInView, useMotionValue, useReducedMotion, useScroll, useTran
 import { Photo } from "./basics";
 import type { Shot } from "@/data/content";
 import type { Project } from "@/data/projects";
+import { glideToCenter } from "./chrome";
+
+/* ---------- Homepage intro: hold on the hero, then glide down to this ---------- */
+// Once a visit, only from the very top, and never once the visitor has scrolled, tapped or pressed a key.
+export function IntroGlide({ children, hold = 1500 }: { children: ReactNode; hold?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (window.location.hash || window.scrollY > 4 || sessionStorage.getItem("urb-intro")) return;
+    const events = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+    const cancel = () => { clearTimeout(t); events.forEach((e) => window.removeEventListener(e, cancel)); };
+    const t = setTimeout(() => {
+      cancel();
+      if (window.scrollY > 4 || !ref.current) return;
+      if (glideToCenter(ref.current)) sessionStorage.setItem("urb-intro", "1");
+    }, hold);
+    events.forEach((e) => window.addEventListener(e, cancel, { passive: true }));
+    return cancel;
+  }, [hold]);
+  return <div ref={ref}>{children}</div>;
+}
 
 /* ---------- Framed photo with crop marks that steps through shots ---------- */
 export function PhotoFrame({ shots, interval = 4500 }: { shots: Shot[]; interval?: number }) {

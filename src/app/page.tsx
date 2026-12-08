@@ -3,7 +3,7 @@ import { site } from "@/data/site";
 import { heroShots, pillars, nycTrek2026, trekCards, testimonials, hackTheLease, community } from "@/data/content";
 import { companyLogos as companies } from "@/data/logos";
 import { LogoMarquee, SlowOnHover, Photo, Reveal, RiseText, SectionHead } from "@/components/basics";
-import { DealtCards, PhotoFrame, PinnedPanels } from "@/components/home";
+import { DealtCards, IntroGlide, PhotoFrame, PinnedPanels } from "@/components/home";
 import { HeroStage, HeroHeadline } from "@/components/hero";
 
 export default function Home() {
@@ -30,7 +30,7 @@ export default function Home() {
       </HeroStage>
 
       <section className="mx-auto max-w-[1360px] px-4 sm:px-8">
-        <PhotoFrame shots={heroShots} />
+        <IntroGlide><PhotoFrame shots={heroShots} /></IntroGlide>
       </section>
 
       <PinnedPanels

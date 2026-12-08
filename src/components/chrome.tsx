@@ -42,6 +42,18 @@ export function scrollToElement(el: HTMLElement | null, offset = 96) {
   window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: "auto" });
 }
 
+/**
+ * The homepage intro: a slow glide that centres an element on screen. Only runs when Lenis is
+ * (it's off for reduced motion). Returns false when it didn't run.
+ */
+export function glideToCenter(el: HTMLElement, duration = 1.4) {
+  if (!smooth) return false;
+  const gap = Math.max(0, (window.innerHeight - el.offsetHeight) / 2);
+  const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  smooth.scrollTo(el, { offset: -gap, duration, easing: easeInOut });
+  return true;
+}
+
 /** The URB cube: white letter faces with grey depth; turns maize when its link is hovered or focused. */
 export function Logo({ size = 44 }: { size?: number }) {
   const layer = (uri: string, cls: string) => (
