@@ -2,9 +2,8 @@
 
 import Link from "@/components/Lnk";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { motion, useInView, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { motion, useInView, useMotionValue, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { Photo } from "./basics";
-import { scrollPageBy } from "./chrome";
 import type { Shot } from "@/data/content";
 import type { Project } from "@/data/projects";
 
@@ -22,6 +21,12 @@ export function PhotoFrame({ shots, interval = 4500 }: { shots: Shot[]; interval
     return () => clearTimeout(t);
   }, [i, paused, reduce, interval, shots.length]);
   const s = shots[i];
+  const go = (d: number) => setI((n) => (n + d + shots.length) % shots.length);
+  // Clicking the photo steps through it: the left third goes back, anywhere else goes forward.
+  const onClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const b = e.currentTarget.getBoundingClientRect();
+    go(e.clientX - b.left < b.width / 3 ? -1 : 1);
+  };
   const corner = "absolute h-8 w-8 sm:h-10 sm:w-10 border-maize";
   return (
     <motion.div
@@ -29,7 +34,8 @@ export function PhotoFrame({ shots, interval = 4500 }: { shots: Shot[]; interval
       style={{ scale: reduce ? 1 : scale }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="relative aspect-[4/5] w-full overflow-hidden rounded-[22px] border border-line bg-panel-2 sm:aspect-[16/8]"
+      onClick={onClick}
+      className="relative aspect-[4/5] w-full cursor-pointer select-none overflow-hidden rounded-[22px] border border-line bg-panel-2 sm:aspect-[16/8]"
     >
       {shots.map((sh, n) => (
         <div key={n} className="absolute inset-0 transition-opacity duration-700" style={{ opacity: n === i ? 1 : 0 }} aria-hidden={n !== i}>
@@ -49,7 +55,7 @@ export function PhotoFrame({ shots, interval = 4500 }: { shots: Shot[]; interval
         </div>
         <div className="flex w-full shrink-0 gap-1.5 sm:w-[340px]">
           {shots.map((sh, n) => (
-            <button key={n} onClick={() => setI(n)} aria-label={`Show photo ${n + 1}: ${sh.place}`} className="flex h-11 flex-1 items-center">
+            <button key={n} onClick={(e) => { e.stopPropagation(); setI(n); }} aria-label={`Show photo ${n + 1}: ${sh.place}`} className="flex h-11 flex-1 items-center">
               <span className="relative block h-1 w-full overflow-hidden rounded-full bg-fg/25">
                 <span
                   key={`${i}-${paused}`}
@@ -87,26 +93,24 @@ export function PinnedPanels({ items, head }: { items: { title: string; body: st
   const desktop = useIsDesktop();
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const x = useTransform(scrollYProgress, [0, 1], ["0%", `-${Math.max(0, items.length - 2.4) * 31}%`]);
-  const bar = useTransform(scrollYProgress, [0, 1], ["8%", "100%"]);
   const pinned = desktop && !reduce;
 
-  // The panels slide as the page scrolls down, so a sideways trackpad swipe over them scrolls the page too.
-  // At either end the swipe is left alone (so it can't trap the page).
-  const stage = useRef<HTMLDivElement>(null);
+  // Slide exactly as far as the row of panels is wider than the screen, measured, so scrolling down always
+  // reaches the last panel. A short hold at each end lets the first and last panels sit before the page moves on.
+  const track = useRef<HTMLDivElement>(null);
+  const travel = useMotionValue(0);
   useEffect(() => {
-    const el = stage.current;
+    const el = track.current;
     if (!el || !pinned) return;
-    const onWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
-      const p = scrollYProgress.get();
-      if ((e.deltaX < 0 && p <= 0) || (e.deltaX > 0 && p >= 1)) return;
-      e.preventDefault();
-      scrollPageBy(e.deltaX * 1.5);
-    };
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
-  }, [pinned, scrollYProgress]);
+    const measure = () => travel.set(Math.max(0, el.scrollWidth - el.clientWidth));
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [pinned, travel]);
+  const along = useTransform(scrollYProgress, [0.06, 0.94], [0, 1], { clamp: true });
+  const x = useTransform([along, travel], ([a, t]: number[]) => -a * t);
+  const bar = useTransform(along, [0, 1], ["8%", "100%"]);
 
   const panels = items.map((p, i) => (
     <div
@@ -132,10 +136,10 @@ export function PinnedPanels({ items, head }: { items: { title: string; body: st
   }
   return (
     <section ref={ref} className="relative" style={{ height: `${100 + items.length * 30}vh` }}>
-      <div ref={stage} className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
+      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
         <div className="mx-auto w-full max-w-[1280px] px-8">{head}</div>
         <div className="mx-auto mt-10 w-full max-w-[1280px] px-8">
-          <motion.div style={{ x }} className="flex gap-4">{panels}</motion.div>
+          <motion.div ref={track} style={{ x }} className="flex gap-4">{panels}</motion.div>
           <div className="mt-8 h-[3px] w-full max-w-[420px] rounded bg-line"><motion.div style={{ width: bar }} className="h-full rounded bg-maize" /></div>
         </div>
       </div>
@@ -180,7 +184,7 @@ export function WorkRows({ items }: { items: Project[] }) {
   );
 }
 
-/* ---------- Trek photos: deal out when scrolled into view, then swipe through ---------- */
+/* ---------- Trek photos: deal out when scrolled into view, then click, drag or use the arrows ---------- */
 // Where the back, middle and front cards sit. The first starts in from the edge: its tilt pushes a corner past 0, where the section clips it.
 const SLOTS = [{ left: 6, top: 36, rotate: -9 }, { left: 25, top: 6, rotate: 3 }, { left: 44, top: 26, rotate: 10 }];
 
@@ -196,31 +200,8 @@ export function DealtCards({ shots }: { shots: Shot[] }) {
   const toFront = (idx: number) => setOrder((o) => [...o.filter((x) => x !== idx), idx]);
   const front = order[n - 1];
 
-  // A sideways trackpad swipe over the deck flips one photo per swipe (right = next, left = previous).
-  const deck = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = deck.current;
-    if (!el || n < 2) return;
-    let sum = 0, done = false, quiet = 0;
-    const onWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
-      e.preventDefault();
-      window.clearTimeout(quiet);
-      quiet = window.setTimeout(() => { sum = 0; done = false; }, 220); // the swipe (and its momentum) has ended
-      if (done) return;
-      sum += e.deltaX;
-      if (Math.abs(sum) > 40) {
-        done = true;
-        const fwd = sum > 0;
-        setOrder((o) => (fwd ? [o[n - 1], ...o.slice(0, n - 1)] : [...o.slice(1), o[0]]));
-      }
-    };
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => { el.removeEventListener("wheel", onWheel); window.clearTimeout(quiet); };
-  }, [n]);
-
   return (
-    <div ref={deck}>
+    <div>
       <div ref={ref} className="relative aspect-[100/74]">
         {shots.map((s, idx) => {
           const pos = order.indexOf(idx);
@@ -238,8 +219,11 @@ export function DealtCards({ shots }: { shots: Shot[] }) {
               drag={isFront ? "x" : false}
               dragSnapToOrigin
               dragElastic={0.7}
-              onDragEnd={(_, info) => { if (Math.abs(info.offset.x) > 70 || Math.abs(info.velocity.x) > 500) next(); }}
-              onTap={() => { if (!isFront) toFront(idx); }}
+              onDragEnd={(_, info) => {
+                const dx = Math.abs(info.offset.x) > 70 ? info.offset.x : Math.abs(info.velocity.x) > 500 ? info.velocity.x : 0;
+                if (dx < 0) next(); else if (dx > 0) prev();
+              }}
+              onTap={() => (isFront ? next() : toFront(idx))}
               className={`absolute m-0 w-[50%] touch-pan-y select-none overflow-hidden rounded-[20px] border-[6px] transition-colors duration-300 ${isFront ? "cursor-grab border-maize active:cursor-grabbing" : "cursor-pointer border-fg"}`}
             >
               <Photo src={s.photo} alt={`${s.place}, ${s.when}`} label={s.place} className="pointer-events-none aspect-[4/5] w-full" style={s.focus ? { objectPosition: s.focus } : undefined} />
