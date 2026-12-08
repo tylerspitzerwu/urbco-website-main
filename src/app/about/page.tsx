@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/Lnk";
-import { eboard, teams, teamsTerm, type Person } from "@/data/team";
+import { eboard, teams, teamsTag, type Person } from "@/data/team";
 import { Ph, Photo, Reveal, RiseText } from "@/components/basics";
 
 export const metadata: Metadata = { title: "Team", description: "The executive board and project teams behind URB Consulting." };
@@ -48,9 +48,9 @@ export default function AboutPage() {
       <section className="border-t border-line bg-[#0a0c10]">
         <div className="mx-auto max-w-[1280px] px-4 py-28 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-6 pb-10">
-            <h2 className="display text-[clamp(44px,6vw,88px)]">On the clock.</h2>
+            <h2 className="display text-[clamp(44px,6vw,88px)]">{teamsTag} Client Teams</h2>
             <p className="max-w-[440px] text-lg leading-relaxed text-sub">
-              <span className="font-semibold text-fg">{teamsTerm}:</span> one client per team, a PM running the work, and analysts doing it.
+              One client per team, a PM running the work, and analysts doing it.
             </p>
           </div>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">

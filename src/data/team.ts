@@ -24,75 +24,76 @@ export const eboard: Person[] = [...board].sort(
 export type Team = { client: string | null; url?: string; blurb: string | null; members: Person[] };
 
 // Current semester's project teams. The first member is the PM; for analysts, role is their major.
-export const teamsTerm = "Fall 2026";
+// Short term label for the heading, e.g. "F26 Client Teams".
+export const teamsTag = "F26";
 export const teams: Team[] = [
   {
     client: "Urban Solar",
-    blurb: null,
+    blurb: "A partner portal and order tool for North America's leading maker of solar-powered bus stop lighting, at 30,000+ stops.",
     members: [
       { name: "Ethan Sapp", role: "Project Manager", photo: "/images/about_pics/headshots/ethan.jpg" },
       { name: "Henry Parker", role: "Urban Technology", photo: "/images/about_pics/headshots/henry.png" },
       { name: "Julia Rogers", role: "Economics", photo: "/images/about_pics/headshots/julia.jpg" },
-      { name: "Skylar Vanhecke", role: "Physics" },
-      { name: "Richard Geng", role: "Computer Science" },
+      { name: "Skylar Vanhecke", role: "Physics", photo: "/images/about_pics/headshots/skylar-vanhecke.jpg" },
+      { name: "Richard Geng", role: "Computer Science", photo: "/images/about_pics/headshots/richard-geng.jpg" },
     ],
   },
   {
     client: "Throne Labs",
-    blurb: null,
+    blurb: "A funding playbook, city comparisons, and financial models to help cities pay to keep public restrooms running.",
     members: [
       { name: "Yoshi Sarkar", role: "Project Manager", photo: "/images/about_pics/headshots/yoshi.jpg" },
-      { name: "Amy Mei", role: "Economics" },
-      { name: "Shivani Angadi", role: "IOE" },
-      { name: "Ashu Mathiyazhagan", role: "Business" },
-      { name: "Akaash Ejantkar", role: "Economics" },
-      { name: "Julian Deines", role: "Civil Engineering" },
+      { name: "Amy Mei", role: "Economics", photo: "/images/about_pics/headshots/amy-mei.jpg" },
+      { name: "Shivani Angadi", role: "IOE", photo: "/images/about_pics/headshots/shivani-angadi.jpg" },
+      { name: "Ashu Mathiyazhagan", role: "Business", photo: "/images/about_pics/headshots/ashu-mathiyazhagan.jpg" },
+      { name: "Akaash Ejantkar", role: "Economics", photo: "/images/about_pics/headshots/akaash-ejantkar.jpg" },
+      { name: "Julian Deines", role: "Civil Engineering", photo: "/images/about_pics/headshots/julian-deines.jpg" },
     ],
   },
   {
     client: "Adobe",
-    blurb: null,
+    blurb: "User research across Michigan to turn students into monthly users of Adobe Student Spaces in Acrobat.",
     members: [
       { name: "Charles Agnew", role: "Project Manager", photo: "/images/about_pics/headshots/charles.jpg" },
-      { name: "Jared Meryn", role: "Economics + IA" },
-      { name: "Reese Atwater", role: "Economics" },
-      { name: "Tyler Endres", role: "Business" },
-      { name: "Kate Dudnick", role: "Data Science" },
-      { name: "Hayden Beaver", role: "Business" },
+      { name: "Jared Meryn", role: "Economics + IA", photo: "/images/about_pics/headshots/jared-meryn.jpg" },
+      { name: "Reese Atwater", role: "Economics", photo: "/images/about_pics/headshots/reese-atwater.jpg" },
+      { name: "Tyler Endres", role: "Business", photo: "/images/about_pics/headshots/tyler-endres.jpg" },
+      { name: "Kate Dudnick", role: "Data Science", photo: "/images/about_pics/headshots/kate-dudnick.jpg" },
+      { name: "Hayden Beaver", role: "Business", photo: "/images/about_pics/headshots/hayden-beaver.jpg" },
     ],
   },
   {
     client: "Chip Motors",
-    blurb: null,
+    blurb: "Go-to-market strategy, research, and product work for a Miami startup's street-legal electric vehicle ahead of launch.",
     members: [
-      { name: "Raj Dixit", role: "Project Manager" },
+      { name: "Raj Dixit", role: "Project Manager", photo: "/images/about_pics/headshots/raj-dixit.jpg" },
       { name: "Natalie Beckman", role: "Economics", photo: "/images/about_pics/headshots/natalie.jpg" },
-      { name: "Marek Alent", role: "Business" },
+      { name: "Marek Alent", role: "Business", photo: "/images/about_pics/headshots/marek-alent.jpg" },
       { name: "Gigi Ritter", role: "Computer Science", photo: "/images/about_pics/headshots/giselle.jpg" },
-      { name: "Ritvik Goyal", role: "Computer Engineering" },
+      { name: "Ritvik Goyal", role: "Computer Engineering", photo: "/images/about_pics/headshots/ritvik-goyal.jpg" },
     ],
   },
   {
     client: "World Economic Forum",
-    blurb: null,
+    blurb: "A Brain Economy Playbook for cities, with strategies for Houston and Santiago and a prototype online diagnostic.",
     members: [
       { name: "Alexa Kahn", role: "Project Manager", photo: "/images/about_pics/headshots/alexa.jpg" },
-      { name: "Alira Walker", role: "Math" },
-      { name: "Everett Wang", role: "Political Science + Data Science" },
-      { name: "Ishan Patel", role: "Undeclared Engineering" },
-      { name: "Shaurya Sharma", role: "Computer Science" },
+      { name: "Alira Walker", role: "Math", photo: "/images/about_pics/headshots/alira-walker.jpg" },
+      { name: "Everett Wang", role: "Political Science + Data Science", photo: "/images/about_pics/headshots/everett-wang.jpg" },
+      { name: "Ishan Patel", role: "Undeclared Engineering", photo: "/images/about_pics/headshots/ishan-patel.jpg" },
+      { name: "Shaurya Sharma", role: "Computer Science", photo: "/images/about_pics/headshots/shaurya-sharma.jpg" },
     ],
   },
   {
     client: "SpaceLab / ULI",
-    blurb: null,
+    blurb: "A resource guide and website for underrepresented real estate developers across Metro Detroit.",
     members: [
-      { name: "Sofia Boussouf", role: "Project Manager" },
-      { name: "Analu Jahi", role: "Urban Technology" },
-      { name: "Kate Liechty", role: "Urban Technology" },
-      { name: "Charlie Zast", role: "Urban Technology" },
-      { name: "Gianna Gentile", role: "Actuarial Mathematics" },
-      { name: "Ryan Panepucci", role: "Economics + Statistics" },
+      { name: "Sofia Boussouf", role: "Project Manager", photo: "/images/about_pics/headshots/sofia-boussouf.jpg" },
+      { name: "Analu Jahi", role: "Urban Technology", photo: "/images/about_pics/headshots/analu-jahi.jpg" },
+      { name: "Kate Liechty", role: "Urban Technology", photo: "/images/about_pics/headshots/kate-liechty.jpg" },
+      { name: "Charlie Zast", role: "Urban Technology", photo: "/images/about_pics/headshots/charlie-zast.jpg" },
+      { name: "Gianna Gentile", role: "Actuarial Mathematics", photo: "/images/about_pics/headshots/gianna-gentile.jpg" },
+      { name: "Ryan Panepucci", role: "Economics + Statistics", photo: "/images/about_pics/headshots/ryan-panepucci.jpg" },
     ],
   },
 ];
