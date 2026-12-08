@@ -30,6 +30,12 @@ export function SmoothScroll() {
   return null;
 }
 
+/** Scrolls the page by `dy` pixels, through Lenis when it's running so the move stays smooth. */
+export function scrollPageBy(dy: number) {
+  if (smooth) smooth.scrollTo(smooth.targetScroll + dy, { programmatic: false, force: true }); // the way Lenis moves for a wheel
+  else window.scrollBy(0, dy);
+}
+
 /**
  * Scrolls to an element, leaving room for the top bar. Goes through Lenis when it's running,
  * so a jump started while the page is still easing from a wheel scroll isn't pulled back.

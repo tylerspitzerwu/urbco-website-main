@@ -4,6 +4,7 @@ import Link from "@/components/Lnk";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { Photo } from "./basics";
+import { scrollPageBy } from "./chrome";
 import type { Shot } from "@/data/content";
 import type { Project } from "@/data/projects";
 
@@ -90,6 +91,23 @@ export function PinnedPanels({ items, head }: { items: { title: string; body: st
   const bar = useTransform(scrollYProgress, [0, 1], ["8%", "100%"]);
   const pinned = desktop && !reduce;
 
+  // The panels slide as the page scrolls down, so a sideways trackpad swipe over them scrolls the page too.
+  // At either end the swipe is left alone (so it can't trap the page).
+  const stage = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = stage.current;
+    if (!el || !pinned) return;
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      const p = scrollYProgress.get();
+      if ((e.deltaX < 0 && p <= 0) || (e.deltaX > 0 && p >= 1)) return;
+      e.preventDefault();
+      scrollPageBy(e.deltaX * 1.5);
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, [pinned, scrollYProgress]);
+
   const panels = items.map((p, i) => (
     <div
       key={p.title}
@@ -114,7 +132,7 @@ export function PinnedPanels({ items, head }: { items: { title: string; body: st
   }
   return (
     <section ref={ref} className="relative" style={{ height: `${100 + items.length * 30}vh` }}>
-      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
+      <div ref={stage} className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
         <div className="mx-auto w-full max-w-[1280px] px-8">{head}</div>
         <div className="mx-auto mt-10 w-full max-w-[1280px] px-8">
           <motion.div style={{ x }} className="flex gap-4">{panels}</motion.div>
@@ -178,8 +196,31 @@ export function DealtCards({ shots }: { shots: Shot[] }) {
   const toFront = (idx: number) => setOrder((o) => [...o.filter((x) => x !== idx), idx]);
   const front = order[n - 1];
 
+  // A sideways trackpad swipe over the deck flips one photo per swipe (right = next, left = previous).
+  const deck = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = deck.current;
+    if (!el || n < 2) return;
+    let sum = 0, done = false, quiet = 0;
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      window.clearTimeout(quiet);
+      quiet = window.setTimeout(() => { sum = 0; done = false; }, 220); // the swipe (and its momentum) has ended
+      if (done) return;
+      sum += e.deltaX;
+      if (Math.abs(sum) > 40) {
+        done = true;
+        const fwd = sum > 0;
+        setOrder((o) => (fwd ? [o[n - 1], ...o.slice(0, n - 1)] : [...o.slice(1), o[0]]));
+      }
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => { el.removeEventListener("wheel", onWheel); window.clearTimeout(quiet); };
+  }, [n]);
+
   return (
-    <div>
+    <div ref={deck}>
       <div ref={ref} className="relative aspect-[100/74]">
         {shots.map((s, idx) => {
           const pos = order.indexOf(idx);
