@@ -33,10 +33,11 @@ export function buildMap(projects: Project[]): MapData {
   const W = 960, H = 600;
   const proj = geoAlbersUsa().fitExtent([[10, 10], [W - 10, H - 10]], nation as never);
   const cities = new Map<string, { lat: number; lng: number }>();
-  projects.forEach((p) => cities.set(p.city, { lat: p.lat, lng: p.lng }));
-  const pts = [...cities.entries()].map(([city, c]) => {
-    const [x, y] = proj([c.lng, c.lat]) ?? [0, 0];
-    return { city, x, y, lat: c.lat, lng: c.lng };
+  projects.filter((p) => p.onMap !== false).forEach((p) => cities.set(p.city, { lat: p.lat, lng: p.lng }));
+  // Cities outside the US (the projection returns null) get no pin; their projects still show in the grid.
+  const pts = [...cities.entries()].flatMap(([city, c]) => {
+    const xy = proj([c.lng, c.lat]);
+    return xy ? [{ city, x: xy[0], y: xy[1], lat: c.lat, lng: c.lng }] : [];
   });
 
   // Group cities closer than 28px on the main map.

@@ -8,7 +8,7 @@ export const site = {
   // Keep them to one short line. First one shows on load and for reduced motion.
   // The word after "Consulting for". Each one comes from a real project, which the small line under the headline names and links to.
   headlineWords: [
-    { word: "what's next.", client: "12 projects", note: "startups, cities and companies", href: "/projects/" },
+    { word: "what's next.", client: "18 projects", note: "startups, cities and companies", href: "/projects/" },
     { word: "e-bikes.", client: "CLIP", note: "e-bike attachment app", href: "/projects/#ebike-app-ux" },
     { word: "clean energy.", client: "Fram Energy", note: "multifamily solar market entry", href: "/projects/#multifamily-solar" },
     { word: "on-chain.", client: "40 Acres", note: "on-chain real estate go-to-market", href: "/projects/#on-chain-real-estate-gtm" },

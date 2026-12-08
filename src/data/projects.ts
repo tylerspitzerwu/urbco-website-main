@@ -2,7 +2,7 @@
 // `featured` puts a project in the Projects page stack and the homepage list (lower = first).
 // lat/lng place the pin on the map automatically.
 
-export type Domain = "Mobility" | "Real Estate" | "Energy" | "AEC" | "Government" | "Public Tech";
+export type Domain = "Mobility" | "Real Estate" | "Energy" | "AEC" | "Government" | "Public Tech" | "Product";
 
 export type Project = {
   id: string;
@@ -21,14 +21,99 @@ export type Project = {
   image?: string | null; // deliverable screenshot; null = grey placeholder
   /** Client logo, e.g. "/images/clients/fram.svg". Without one, the Partner page shows the name as a wordmark. */
   logo?: string | null;
+  /** Set on this semester's projects, which are still underway; the card shows it as a badge. */
+  current?: string;
+  /** false leaves the project off the US map (e.g. a client outside the US); it still shows in the grid. */
+  onMap?: boolean;
 };
 
-export const domains: Domain[] = ["Mobility", "Real Estate", "Energy", "AEC", "Government", "Public Tech"];
+export const domains: Domain[] = ["Mobility", "Real Estate", "Energy", "AEC", "Government", "Public Tech", "Product"];
 
 const DETROIT = { city: "Detroit, MI", lat: 42.3314, lng: -83.0458 };
 const NYC = { city: "New York City, NY", lat: 40.7128, lng: -74.006 };
 
+const NOW = "In progress · Fall 2026";
+
 export const projects: Project[] = [
+  // Fall 2026 client teams (see team.ts). Move `current` off each once its work wraps up.
+  {
+    id: "chip-ev-gtm",
+    current: NOW,
+    partner: "Chip Motors",
+    partnerUrl: null,
+    domain: "Mobility",
+    city: "Miami, FL", lat: 25.7617, lng: -80.1918,
+    title: "Pre-Launch EV Strategy and Product Build",
+    short: "Go-to-market and product work for a pre-launch EV",
+    description:
+      "Go-to-market positioning, research, and product development for a Miami startup's street-legal electric vehicle for short trips, working directly with its co-founder and CTO.",
+    tags: ["GTM", "Product Development", "Research"],
+  },
+  {
+    id: "detroit-developer-resource-guide",
+    current: NOW,
+    partner: "SpaceLab / ULI",
+    partnerUrl: null,
+    domain: "Real Estate",
+    ...DETROIT,
+    title: "Resource Guide for Detroit Developers",
+    short: "Resource guide for underrepresented developers",
+    description:
+      "Mapping the development process and organizing funding and technical-assistance resources into an easy-to-use website for underrepresented real estate developers across Metro Detroit.",
+    tags: ["Web Development", "Research", "Real Estate"],
+  },
+  {
+    id: "solar-bus-stop-order-tool",
+    current: NOW,
+    partner: "Urban Solar",
+    partnerUrl: null,
+    domain: "Energy",
+    city: "Canada", lat: 0, lng: 0, onMap: false,
+    title: "Partner Portal and Order Tool",
+    short: "Partner portal for solar bus stop lighting",
+    description:
+      "Designing a partner portal and order tool that routes orders straight to engineering for North America's leading maker of solar-powered bus stop lighting, installed at 30,000+ stops for 200+ transit agencies.",
+    tags: ["Product Design", "Operations", "Data Strategy"],
+  },
+  {
+    id: "adobe-student-spaces",
+    current: NOW,
+    partner: "Adobe",
+    partnerUrl: "https://www.adobe.com",
+    domain: "Product",
+    city: "San Jose, CA", lat: 37.3382, lng: -121.8863,
+    title: "Student Spaces User Research",
+    short: "User research for Adobe Student Spaces",
+    description:
+      "Interviewing students across the University of Michigan to find where Adobe Student Spaces in Acrobat fits their workflows, and recommending how to turn them into monthly users.",
+    tags: ["User Research", "Product Strategy", "Interviews"],
+  },
+  {
+    id: "wef-brain-economy-playbook",
+    current: NOW,
+    partner: "World Economic Forum",
+    partnerUrl: "https://www.weforum.org",
+    domain: "Government",
+    city: "Houston, TX", lat: 29.7604, lng: -95.3698,
+    title: "Brain Economy Playbook",
+    short: "A brain-health playbook for cities",
+    description:
+      "Building a playbook, action strategies for Houston and Santiago, and a prototype online diagnostic that cities can use to strengthen brain health and economic resilience.",
+    tags: ["Policy Research", "Strategy", "Prototype"],
+  },
+  {
+    id: "throne-restroom-funding",
+    current: NOW,
+    partner: "Throne Labs",
+    partnerUrl: null,
+    domain: "Government",
+    ...NYC,
+    title: "Restroom Operations Funding Playbook",
+    short: "How cities can fund public restrooms",
+    description:
+      "Comparing how U.S. cities fund ongoing public restroom operations, from utility funding to special districts and tourism revenue, with financial models and a playbook cities can use.",
+    tags: ["Policy", "Finance", "Strategy"],
+  },
   {
     id: "adu-market-entry",
     partner: "DroneDeploy",

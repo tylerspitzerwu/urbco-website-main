@@ -126,6 +126,7 @@ export function ProjectExplorer({ projects, domains, map }: { projects: Project[
                 <span className="px-6 text-center text-[30px] font-extrabold tracking-[-0.04em] text-faint transition-colors group-hover:text-maize">{p.partner}</span>
                 <span className="eyebrow absolute left-4 top-3 !text-[10px]">{p.domain}</span>
                 <span className="eyebrow absolute right-4 top-3 !text-[10px]">{p.city}</span>
+                {p.current && <span className="absolute bottom-3 left-4 rounded-md bg-maize px-2 py-1 font-mono text-[10.5px] uppercase tracking-[.06em] text-ink">{p.current}</span>}
               </div>
               <div className="flex flex-col gap-2.5 p-6">
                 <span className="text-xl font-semibold leading-snug tracking-tight">{p.title}</span>
