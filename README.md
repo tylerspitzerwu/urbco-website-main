@@ -30,6 +30,11 @@ Everything you'd change each semester is in `src/data/`:
 
 Any field set to `null` shows a grey placeholder, so the site never looks broken while content is missing.
 
+### Each semester
+
+- **Opening applications:** set `applicationsOpen: true` in `site.ts` (and update `applicationDeadline` and `tallyUrl`). While it's `false`, `/apply/` shows a "not open yet" message instead of the form.
+- **Recruiting term and rush dates:** `recruitingTerm` in `site.ts`, events in `rush.ts`.
+
 ## Pages
 
 `/` · `/projects/` · `/about/` · `/join/` · `/partner/` (client page) · `/apply/` (Tally form). Old URLs `/f26rush/`, `/w26rush/`, `/clients/` and `/contact/` redirect to their new pages.
@@ -40,6 +45,7 @@ Any field set to `null` shows a grey placeholder, so the site never looks broken
 - The map is generated at build time from `projects.ts` with an Albers USA projection, so pins always line up. Cities closer than ~28px are grouped, and the biggest group gets a zoomed panel.
 - "Where we've been" uses the real company logos (grey silhouettes that show their real colors on hover; rows slow down on hover). To add one, add an entry to `logos.ts` (a transparent PNG/WebP silhouette data URI, a same-size full-color `color` data URI, and display width and height).
 - The top bar is one floating dock: URB cube (Home) | Projects · Team · Partner | maize Join. Links live in `nav` and `joinLink` in `site.ts`.
+- The homepage opens on the headline, holds for 1.5 seconds, then glides down to the photo frame (every load, reloads included). It doesn't move if the visitor scrolls, taps or presses a key first, or arrives on a `#section` link. The hold time is the `hold` prop on `<IntroGlide>` in `src/app/page.tsx`; delete the `<IntroGlide>` wrapper to turn it off.
+- "Sign in" in the top bar and footer goes to the members portal at `portalUrl` in `site.ts` (https://urb-portal.vercel.app). The portal is a separate app; change this one line if it moves to its own domain.
 - The browser-tab icon is `src/app/icon.png` (the URB cube on a white circle, same as the old site); `apple-icon.png` is the iPhone home-screen icon.
-- `NEXT_PUBLIC_PREVIEW=1` and `../mkpreview.py` were only used to make Claude preview builds. Ignore them for the real deploy.
-- `NEXT_PUBLIC_IMG_BASE` is empty by default, so images load from this site's own `public/images/`. The preview set it to https://urbumich.com to borrow the live photos.
+- `NEXT_PUBLIC_IMG_BASE` and `NEXT_PUBLIC_PREVIEW` are only for preview builds hosted somewhere other than urbumich.com. Leave them unset: images then load from this site's own `public/images/`.
