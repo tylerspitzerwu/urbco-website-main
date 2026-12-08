@@ -6,7 +6,7 @@ import { AnimatePresence, motion, useInView, useMotionValueEvent, useReducedMoti
 import type { RushEvent } from "@/data/rush";
 
 /** Top-down bullet train from the old rush page, nose pointing down the line. */
-function TrainIcon({ className }: { className?: string }) {
+export function TrainIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 64" className={className} fill="none" aria-hidden>
       <g stroke="currentColor" strokeOpacity="0.35" strokeWidth="1.5">

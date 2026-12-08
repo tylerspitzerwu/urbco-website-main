@@ -15,6 +15,9 @@ export type RushEvent = {
 export const rushTerm = "W27";
 // When rush happens, shown until the exact dates are set.
 export const rushWhen = "January 2027";
+// false hides every date, time and place on /join and shows "Rush schedule coming soon" instead.
+// Flip to true once the schedule is final.
+export const scheduleOut = false;
 
 export const openRush: RushEvent[] = [
   // Central runs both Jan 13 and 14; which day URB is tabling isn't confirmed yet.
