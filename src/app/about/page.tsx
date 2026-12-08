@@ -70,7 +70,7 @@ export default function AboutPage() {
                     {t.members.map((m, j) => (
                       <li key={j} className="flex items-baseline justify-between gap-4 border-t border-line py-2.5 text-[15px]">
                         <span className={j === 0 ? "font-semibold text-fg" : "text-fg"}><Ph value={m.name}>Name</Ph></span>
-                        <span className={`text-right text-[13px] ${j === 0 ? "text-maize" : "text-dim"}`}>{j === 0 ? "Project manager" : m.role.charAt(0) + m.role.slice(1).toLowerCase()}</span>
+                        <span className={`text-right text-[13px] ${j === 0 ? "text-maize" : "text-dim"}`}>{j === 0 ? "Project manager" : m.role}</span>
                       </li>
                     ))}
                   </ul>
