@@ -18,7 +18,9 @@ export default function Home() {
             {site.recruitingTerm} applications open soon →
           </Link>
           <HeroHeadline label={site.headline} lead={<RiseText text="Consulting for" />} items={site.headlineWords} />
-          <p className="max-w-[640px] text-lg leading-relaxed text-sub sm:text-xl">{site.subhead}</p>
+          <p className="max-w-[640px] text-lg leading-relaxed text-sub sm:text-xl">
+            {site.subhead.startsWith(site.name) ? <><span className="font-semibold text-fg">{site.name}</span>{site.subhead.slice(site.name.length)}</> : site.subhead}
+          </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link href={site.applyUrl} className="btn btn-maize">Apply for {site.recruitingTerm} →</Link>
             <Link href="/projects/" className="btn btn-ghost">See our work</Link>

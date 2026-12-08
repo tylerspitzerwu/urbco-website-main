@@ -23,7 +23,7 @@ export const site = {
   ],
   heroStyle: "parcels" as "survey" | "lens" | "parcels",
   subhead:
-    "The fastest-growing tech consulting club at the University of Michigan. Student teams doing strategy, software, and research for startups, cities, and companies building new technology.",
+    "URB Consulting is the fastest-growing tech consulting club at the University of Michigan. Student teams doing strategy, software, and research for startups, cities, and companies building new technology.",
 
   // Recruiting
   recruitingTerm: "Winter 2027",
