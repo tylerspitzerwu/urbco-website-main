@@ -29,6 +29,9 @@ export const site = {
   recruitingTerm: "Winter 2027",
   // Set to a date string like "Jan 21" once known; null shows a grey placeholder.
   applicationDeadline: null as string | null,
+  // false until the application form is ready: every Apply button becomes "Applications open soon"
+  // and /apply shows a holding message instead of the form. Set tallyUrl to the new form, then flip this.
+  applicationsOpen: false,
   applyUrl: "/apply/",
   tallyUrl: "https://tally.so/r/9qKRqV",
   interestFormUrl:

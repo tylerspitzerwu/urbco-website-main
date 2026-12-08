@@ -16,7 +16,9 @@ export default function JoinPage() {
         <h1 className="display text-[clamp(72px,11vw,170px)] !leading-[.84]"><RiseText text="Join URB." accent="URB" /></h1>
         <p className="max-w-[620px] text-lg leading-relaxed text-sub sm:text-xl">UMich&apos;s fastest-growing tech consulting club wants to get to know you! Any major, any year, no experience needed.</p>
         <div className="flex flex-wrap justify-center gap-3">
-          <Link href={site.applyUrl} className="btn btn-maize">Apply now →</Link>
+          {site.applicationsOpen
+            ? <Link href={site.applyUrl} className="btn btn-maize">Apply now →</Link>
+            : <span className="btn cursor-default border border-maize/40 bg-maize/10 text-maize">Applications open {rushWhen}</span>}
         </div>
         <span className="eyebrow pt-6">{scheduleOut ? `Applications due ${site.applicationDeadline ?? `${rushWhen}, exact date TBD`} · scroll to ride the rush line ↓` : "Rush schedule coming soon ↓"}</span>
       </section>
@@ -42,12 +44,21 @@ export default function JoinPage() {
         </div>
       </section>
 
-      <Link href={site.applyUrl} className="group block bg-maize px-4 pb-10 pt-16 text-ink sm:px-8">
-        <div className="mx-auto flex max-w-[1360px] flex-col gap-4">
-          <span className="font-mono text-[13px] uppercase tracking-[.06em]">{scheduleOut && site.applicationDeadline ? `Applications close ${site.applicationDeadline} · 11:59pm` : `Rush is in ${rushWhen} · schedule coming soon`}</span>
-          <span className="text-[11vw] font-black leading-[.82] tracking-[-0.065em] transition-transform duration-500 group-hover:translate-x-4">Apply now →</span>
-        </div>
-      </Link>
+      {(() => {
+        const cls = "group block bg-maize px-4 pb-10 pt-16 text-ink sm:px-8";
+        const inner = (
+          <div className="mx-auto flex max-w-[1360px] flex-col gap-4">
+            <span className="font-mono text-[13px] uppercase tracking-[.06em]">
+              {!site.applicationsOpen ? `Applications open ${rushWhen} · follow @urb.consulting for the drop` : scheduleOut && site.applicationDeadline ? `Applications close ${site.applicationDeadline} · 11:59pm` : `Rush is in ${rushWhen} · schedule coming soon`}
+            </span>
+            <span className="text-[11vw] font-black leading-[.82] tracking-[-0.065em] transition-transform duration-500 group-hover:translate-x-4">{site.applicationsOpen ? "Apply now →" : "Opening soon →"}</span>
+          </div>
+        );
+        // Instagram is off-site, so it gets a plain link rather than the site's page Link.
+        return site.applicationsOpen
+          ? <Link href={site.applyUrl} className={cls}>{inner}</Link>
+          : <a href={site.instagram} target="_blank" rel="noreferrer" className={cls}>{inner}</a>;
+      })()}
     </>
   );
 }

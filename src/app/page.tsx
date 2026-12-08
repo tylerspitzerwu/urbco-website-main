@@ -22,7 +22,9 @@ export default function Home() {
             {site.subhead.startsWith(site.name) ? <><span className="font-semibold text-fg">{site.name}</span>{site.subhead.slice(site.name.length)}</> : site.subhead}
           </p>
           <div className="flex flex-wrap justify-center gap-3">
-            <Link href={site.applyUrl} className="btn btn-maize">Apply for {site.recruitingTerm} →</Link>
+            {site.applicationsOpen
+              ? <Link href={site.applyUrl} className="btn btn-maize">Apply for {site.recruitingTerm} →</Link>
+              : <Link href="/join/" className="btn btn-maize">How to join →</Link>}
             <Link href="/projects/" className="btn btn-ghost">See our work</Link>
           </div>
         </div>

@@ -21,6 +21,10 @@ export const eboard: Person[] = [...board].sort(
   (a, b) => Number(b.role === "President") - Number(a.role === "President") || lastName(a).localeCompare(lastName(b)),
 );
 
+// The small round avatars on the client-team cards use a square crop centered on the face
+// (public/images/about_pics/avatars/, made by scripts/avatars.sh from each headshot).
+export const avatar = (photo: string | null | undefined) => photo?.replace(/\/headshots\/(.+)\.\w+$/, "/avatars/$1.jpg") ?? null;
+
 export type Team = { client: string | null; url?: string; blurb: string | null; members: Person[] };
 
 // Current semester's project teams. The first member is the PM; for analysts, role is their major.
@@ -80,7 +84,7 @@ export const teams: Team[] = [
       { name: "Alexa Kahn", role: "Project Manager", photo: "/images/about_pics/headshots/alexa.jpg" },
       { name: "Alira Walker", role: "Math", photo: "/images/about_pics/headshots/alira-walker.jpg" },
       { name: "Everett Wang", role: "Political Science + Data Science", photo: "/images/about_pics/headshots/everett-wang.jpg" },
-      { name: "Ishan Patel", role: "Undeclared Engineering", photo: "/images/about_pics/headshots/ishan-patel.jpg" },
+      { name: "Ishan Patel", role: "Engineering", photo: "/images/about_pics/headshots/ishan-patel.jpg" },
       { name: "Shaurya Sharma", role: "Computer Science", photo: "/images/about_pics/headshots/shaurya-sharma.jpg" },
     ],
   },

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/Lnk";
-import { eboard, teams, teamsTag, type Person } from "@/data/team";
+import { avatar, eboard, teams, teamsTag, type Person } from "@/data/team";
 import { Ph, Photo, Reveal, RiseText } from "@/components/basics";
 
 export const metadata: Metadata = { title: "Team", description: "The executive board and project teams behind URB Consulting." };
@@ -63,7 +63,7 @@ export default function AboutPage() {
                   </div>
                   <div className="flex pl-2" aria-hidden>
                     {t.members.map((m, j) => (
-                      <Photo key={j} src={m.photo} alt="" label="" className={`-ml-2 h-12 w-12 rounded-full ring-[3px] ${j === 0 ? "ring-maize" : "ring-panel"}`} />
+                      <Photo key={j} src={avatar(m.photo)} alt="" label="" className={`-ml-2 h-12 w-12 rounded-full ring-[3px] ${j === 0 ? "ring-maize" : "ring-panel"}`} />
                     ))}
                   </div>
                   <ul className="m-0 flex list-none flex-col p-0">
