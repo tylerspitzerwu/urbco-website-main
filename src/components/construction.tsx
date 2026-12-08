@@ -1,4 +1,3 @@
-import { site } from "@/data/site";
 import { TrainIcon } from "./join";
 
 // Top-down construction vehicles in the same style as the rush-line train and plane:
@@ -117,9 +116,8 @@ export function ConstructionZone({ when }: { when: string }) {
         <span className="eyebrow !text-maize">Under construction</span>
         <h3 className="display text-[clamp(40px,5.4vw,76px)] !leading-[.9] text-fg">Rush schedule<br /><span className="text-maize">coming soon.</span></h3>
         <p className="max-w-[520px] text-base leading-relaxed text-sub sm:text-lg">
-          Our crew is laying the track for {when} rush. Fill out the interest form and we&apos;ll let you know the minute the schedule is out.
+          Our crew is laying the track for {when} rush. Check back soon for the full schedule.
         </p>
-        <a href={site.interestFormUrl} target="_blank" rel="noreferrer" className="btn btn-maize mt-1">Interest form →</a>
       </div>
 
       {/* The work site: an excavator digs, a dump truck hauls the dirt back and forth. */}

@@ -17,7 +17,6 @@ export default function JoinPage() {
         <p className="max-w-[620px] text-lg leading-relaxed text-sub sm:text-xl">UMich&apos;s fastest-growing tech consulting club wants to get to know you! Any major, any year, no experience needed.</p>
         <div className="flex flex-wrap justify-center gap-3">
           <Link href={site.applyUrl} className="btn btn-maize">Apply now →</Link>
-          <a href={site.interestFormUrl} target="_blank" rel="noreferrer" className="btn btn-ghost">Interest form</a>
         </div>
         <span className="eyebrow pt-6">{scheduleOut ? `Applications due ${site.applicationDeadline ?? `${rushWhen}, exact date TBD`} · scroll to ride the rush line ↓` : "Rush schedule coming soon ↓"}</span>
       </section>
